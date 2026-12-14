@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
-<head><script>window.NAYRO_MODE="r";window.NAYRO_LEFT=110;window.NAYRO_RIGHT=110;window.NAYRO_BOTTOM=50;window.NAYRO_WEB_V="202612141721";</script><style>.hd .mode,.hd .allb{display:none}</style>
+<head><script>window.NAYRO_MODE="r";window.NAYRO_LEFT=110;window.NAYRO_RIGHT=110;window.NAYRO_BOTTOM=50;window.NAYRO_WEB_V="202612142001";</script><style>.hd .mode,.hd .allb{display:none}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>내이로치과 대기실 방송</title>
@@ -417,10 +417,10 @@ function pullSheet(){gviz('슬라이드',applySheet);
 (async()=>{let viaMcp=false;
   if(window.claude&&claude.use){try{const mcp=await claude.use('mcp');if(mcp){viaMcp=true;
     const on=cb=>ev=>{if(ev.type==='data'){const r=rowsOf(ev.result&&ev.result.payload);if(r)cb(r)}else if(ev.type==='error'){sheetErr=(ev.error&&(ev.error.code||ev.error.message))||'오류';syncMark()}};
-    mcp.watchTool('Google Sheets','get_values',{spreadsheetId:SHEET_ID,range:'슬라이드!A1:L400'},on(applySheet),{refetchInterval:60000});
+    mcp.watchTool('Google Sheets','get_values',{spreadsheetId:SHEET_ID,range:'슬라이드!A1:L400'},on(applySheet),{refetchInterval:600000});
     mcp.watchTool('Google Sheets','get_values',{spreadsheetId:SHEET_ID,range:'날씨!A1:E2'},on(wxFromSheet),{refetchInterval:300000});
-    mcp.watchTool('Google Sheets','get_values',{spreadsheetId:SHEET_ID,range:'하단 자막!A2:A60'},on(r=>{const a=r.map(x=>String(x[0]||'').trim()).filter(Boolean);if(a.length)drawTicker(a)}),{refetchInterval:60000})}}catch(e){}}
-  if(!viaMcp){pullSheet();setInterval(pullSheet,60000)}})();
+    mcp.watchTool('Google Sheets','get_values',{spreadsheetId:SHEET_ID,range:'하단 자막!A2:A60'},on(r=>{const a=r.map(x=>String(x[0]||'').trim()).filter(Boolean);if(a.length)drawTicker(a)}),{refetchInterval:600000})}}catch(e){}}
+  if(!viaMcp){pullSheet();setInterval(pullSheet,600000)}})();
 
 /* 날씨: Open-Meteo (무료, 키 없음) · 서울 중구 다산로 */
 const WX_ICON={sun:'<circle cx="48" cy="48" r="24" fill="#ffc83d"/>',
