@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내이로치과 대기실 방송</title>
+<meta name="claude:search" content="치과 대기실과 진료실 화면용 FHD 디지털 사이니지 방송 화면. 진료 안내, 의료진 소개, 가격, 치아 상식, 뉴스 슬라이드가 색을 바꾸며 자동으로 넘어가고, 옆에는 시계와 날씨, 다음 순서가 보이며 하단에 뉴스 자막이 흐른다. 대기실 편성과 진료실 편성을 전환할 수 있다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<style>
+:root{--ink:#121620;--soft:#6b7385;--paper:#f4f2ee;--card:#fff;--red:#e5383b}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;background:#0b0d12;overflow:hidden}
+body{font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color:var(--ink);word-break:keep-all}
+#tv{width:1920px;height:1080px;background:var(--paper);display:grid;grid-template-rows:100px 1fr 84px;transform-origin:center;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body style="background:#f3f1ec;margin:0">
+<div id="tv">
+
+<style>
+.hd{display:flex;align-items:center;justify-content:space-between;padding:0 64px}
+.logo{display:flex;align-items:center;gap:20px}
+.logo svg{height:52px;width:auto;display:block}
+.logo b{font-size:30px;font-weight:800;letter-spacing:.08em}
+.logo span{font-size:22px;color:var(--soft);font-weight:500;padding-left:20px;border-left:2px solid #d9d6cf}
+.mode{display:flex;gap:8px;background:#e8e5df;border-radius:999px;padding:6px}
+.mode button{font:inherit;font-size:19px;font-weight:700;border:0;border-radius:999px;padding:10px 22px;background:none;color:var(--soft);cursor:pointer}
+.mode button.on{background:var(--ink);color:#fff}
+.onair{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:700;color:var(--soft)}
+.onair .ai{display:inline-block;margin:0 -2px;padding:4px 12px;border-radius:10px;font-size:22px;font-weight:900;letter-spacing:.04em;color:#fff;background:linear-gradient(135deg,#6c5ce7,#e5383b);box-shadow:0 4px 14px rgba(108,92,231,.35)}
+.onair i{width:14px;height:14px;border-radius:50%;background:var(--red);animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(229,56,59,.35)}50%{box-shadow:0 0 0 12px rgba(229,56,59,0)}}
+.hr{display:flex;align-items:center;gap:28px}
+.hd{flex-direction:row-reverse}.hr{flex-direction:row-reverse}
+</style>
+<header class="hd">
+  <div class="logo"><svg viewBox="28.29 25.11 147.71 37.60" height="52" role="img" aria-label="내이로치과 NAYRO DENTISTRY"><g id="layer1"> <g id="g107-2-6-4" transform="matrix(0.31723136,0,0,0.31723136,-71.239507,-202.95865)"> <path id="path83-9-4-2" d="M 0,0 H 13.875 V 6.671 H 2.668 v 12.807 h 25.348 v 4.536 L 0,24.014 Z" style="fill:#231f20;fill-opacity:1;fill-rule:nonzero;stroke:none" transform="matrix(1.3333333,0,0,-1.3333333,373.0128,815.56907)" /> <path id="path84-1-0-3" d="m 0,0 c -3.729,0 -6.751,-3.022 -6.751,-6.751 0,-3.728 3.022,-6.751 6.751,-6.751 3.728,0 6.751,3.023 6.751,6.751 C 6.751,-3.022 3.728,0 0,0" style="fill:#231f20;fill-opacity:1;fill-rule:nonzero;stroke:none" transform="matrix(1.3333333,0,0,-1.3333333,344.52253,790.17333)" /> <path id="path85-3-6-2" d="M 0,0 H -25.348 V -4.803 H 0 v -4.002 h -14.141 v -6.671 H 0 v -4.002 h -36.021 v 45.893 h -8.004 V 12.54 h -20.012 v 32.019 h 4.002 V 16.543 h 12.007 v 28.016 h 4.003 V 30.417 h 8.004 v 14.142 h 4.002 V 12.54 H 0 Z m -53.386,-13.831 c -5.882,0 -10.651,4.769 -10.651,10.651 0,5.882 4.769,10.651 10.651,10.651 5.882,0 10.65,-4.769 10.65,-10.651 0,-5.882 -4.768,-10.651 -10.65,-10.651 m 38.508,39.808 c -0.123,0.022 -0.264,0.026 -0.381,0.03 -1.121,-0.022 -2.171,-1.023 -2.954,-2.823 -0.915,-2.104 -1.879,-4.905 -2.15,-5.708 -0.984,-2.224 -2.027,-3.49 -2.872,-3.49 h -0.033 c -1.026,0.049 -2.144,2.012 -2.623,3.423 -2.511,5.804 -3.519,15.03 -3.756,17.527 0.029,0.008 0.057,0.018 0.085,0.026 0.026,0.005 0.052,0.012 0.078,0.018 l 0.126,0.04 c 0.117,0.035 0.236,0.071 0.348,0.097 0.188,0.044 0.375,0.079 0.563,0.11 0,0 0,0.001 10e-4,0.001 l 0.193,0.035 c 0.088,0.017 0.176,0.035 0.269,0.048 0.15,0.022 0.298,0.035 0.445,0.049 l 0.117,0.008 c 0.002,0 0.001,0.003 0.003,0.003 l 0.108,0.011 c 0.105,0.009 0.211,0.017 0.324,0.022 0.18,0.013 0.367,0.004 0.567,0 h 0.225 c 0.196,0.004 0.397,-0.018 0.597,-0.044 l 0.177,-0.022 h 0.015 l 0.153,-0.018 c 0.072,-0.009 0.147,-0.013 0.225,-0.026 0.138,-0.023 0.28,-0.053 0.416,-0.084 l 0.172,-0.04 c 0.006,-0.001 0.012,-0.001 0.018,-0.002 l 0.152,-0.033 c 0.064,-0.014 0.126,-0.027 0.19,-0.044 0.212,-0.058 0.423,-0.133 0.642,-0.212 l 0.134,-0.04 0.166,-0.053 c 0.309,-0.119 0.617,-0.251 0.922,-0.406 0.001,0 0.003,0 0.004,-0.001 0.299,-0.149 0.588,-0.316 0.865,-0.484 l 0.265,-0.172 c 0.191,-0.123 0.379,-0.252 0.564,-0.388 0.001,-10e-4 0.002,0 0.003,-10e-4 l 0.273,-0.202 c 0.179,-0.137 0.348,-0.278 0.518,-0.424 l 0.239,-0.203 c 0.213,-0.189 0.416,-0.383 0.615,-0.582 0.016,-0.016 0.041,-0.012 0.059,-0.025 0.011,-0.015 0.007,-0.036 0.02,-0.05 0.223,-0.229 0.437,-0.459 0.644,-0.701 l 0.188,-0.216 c 0.143,-0.168 0.28,-0.34 0.417,-0.512 0,-0.001 0.001,0 0.002,-0.001 l 0.201,-0.264 c 0.123,-0.163 0.245,-0.331 0.364,-0.498 l 0.174,-0.252 c 0.139,-0.198 0.271,-0.397 0.397,-0.6 0.013,-0.021 0.042,-0.015 0.059,-0.032 0.009,-0.035 0.009,-0.073 0.029,-0.104 0.155,-0.248 0.3,-0.49 0.441,-0.737 l 0.115,-0.212 c 0.097,-0.172 0.192,-0.34 0.28,-0.512 v 0 l 0.13,-0.251 c 0.08,-0.155 0.157,-0.309 0.23,-0.459 0,-0.001 0.002,-0.001 0.002,-0.002 z m -12.261,17.244 c 1.877,1.508 4.764,1.663 8.578,0.476 0.009,-0.004 0.02,-0.004 0.028,-0.009 0.139,-0.03 3.397,-0.838 6.697,-4.998 3.831,-4.826 6.209,-12.043 7.069,-21.448 -0.631,-1.606 -1.736,-3.331 -2.684,-3.331 -0.821,0 -1.809,1.328 -2.733,3.679 -0.09,0.177 -0.918,1.827 -2.298,5.969 l -0.128,0.388 c -0.658,2.012 -3.256,8.788 -8.995,11.651 -0.305,0.154 -0.613,0.287 -0.924,0.41 0,0 -0.153,0.057 -0.155,0.057 -0.3,0.115 -0.604,0.217 -0.984,0.323 -0.002,0 -0.092,0.026 -0.092,0.026 -0.311,0.084 -0.622,0.15 -1.024,0.22 -0.306,0.049 -0.615,0.089 -0.913,0.111 l -0.141,0.013 c -0.236,0.013 -0.474,0.022 -0.712,0.022 l -0.554,-0.018 c -0.223,-0.013 -0.445,-0.03 -0.677,-0.052 -0.122,-0.018 -0.243,-0.031 -0.358,-0.049 -0.24,-0.031 -0.483,-0.075 -0.741,-0.123 l -0.291,-0.058 c -0.181,-0.04 -0.359,-0.084 -0.54,-0.132 -0.005,1.579 0.269,5.024 2.572,6.873 m 15.292,-0.371 c 0.013,0.04 0.02,0.062 0.137,0.128 0.031,0.022 0.803,0.552 2.031,0.98 0.013,0.004 1.377,0.582 3.018,0.582 0.871,0 1.66,-0.163 2.344,-0.485 1.394,-0.658 2.389,-1.99 2.963,-3.984 l 0.004,-0.013 c 0.022,-0.066 2.04,-6.485 -2.376,-19.874 l -0.035,0.24 c 0,0.001 0.002,0.001 0.002,0.003 0,0.018 0,0.035 -0.002,0.053 l -0.112,0.772 c -0.002,0.011 -0.014,0.016 -0.017,0.027 l -0.12,0.799 c 0,0.003 0.006,0.004 0.006,0.008 0,0.022 -0.002,0.039 -0.004,0.061 l -0.123,0.737 c -0.053,0.296 -0.106,0.596 -0.161,0.887 l -0.133,0.688 c 0,0.003 -0.003,0.004 -0.004,0.007 l -0.033,0.169 c -0.049,0.243 -0.097,0.481 -0.15,0.719 l -0.141,0.636 c -0.073,0.3 -0.144,0.6 -0.219,0.891 -0.046,0.198 -0.095,0.392 -0.145,0.582 -0.074,0.28 -0.155,0.571 -0.252,0.907 0,10e-4 10e-4,10e-4 0,0.002 -0.008,0.03 -0.017,0.057 -0.025,0.086 -10e-4,0.003 -10e-4,0.004 -10e-4,0.007 l -0.006,0.017 c -0.037,0.136 -0.076,0.271 -0.116,0.406 0,10e-4 -0.002,0.002 -0.002,0.003 -0.092,0.319 -0.19,0.626 -0.289,0.932 l -0.143,0.446 c -0.108,0.322 -0.221,0.644 -0.338,0.961 l -0.134,0.371 c 0,0.001 -0.002,0.001 -0.002,0.002 -0.123,0.331 -0.251,0.659 -0.382,0.977 l -0.119,0.292 c -0.143,0.344 -0.291,0.679 -0.441,1.014 l -0.104,0.225 c 0,0.001 -0.002,0 -0.002,0.001 -0.158,0.347 -0.323,0.681 -0.516,1.058 l -0.064,0.128 c -0.172,0.335 -0.351,0.657 -0.574,1.054 -0.002,0.005 -0.05,0.088 -0.053,0.093 v 0 c -0.169,0.298 -0.347,0.583 -0.522,0.86 l -0.139,0.23 c -0.001,0.001 -0.003,0.001 -0.003,0.002 l -0.002,0.002 c -0.079,0.123 -0.161,0.242 -0.242,0.362 l -0.12,0.176 c -0.002,0 -0.002,0.005 -0.002,0.005 -0.349,0.513 -0.679,0.966 -1.009,1.388 -1.306,2.459 -1.17,3.248 -1.128,3.38 m 9.251,12.958 h -58.845 c -7.615,0 -13.845,-6.23 -13.845,-13.845 v -58.845 c 0,-7.615 6.23,-13.846 13.845,-13.846 h 58.845 c 7.615,0 13.846,6.231 13.846,13.846 v 58.845 c 0,7.615 -6.231,13.845 -13.846,13.845" style="fill:#231f20;fill-opacity:1;fill-rule:nonzero;stroke:none" transform="matrix(1.3333333,0,0,-1.3333333,415.70413,794.93467)" /> </g> <path style="font-weight:500;font-size:21.4031px;font-family:esamanru;letter-spacing:0.535079px;fill:#231f20;stroke-width:0.535079" d="m 93.845304,46.893532 h -2.910822 v -9.417364 h -1.990488 v 8.882286 H 86.075979 V 28.230029 h 2.868015 v 6.42093 h 1.990488 v -6.634961 h 2.910822 z m -8.83948,-3.296077 h -8.646852 v -14.98217 h 2.910821 v 12.370991 h 5.736031 z m 28.316306,3.31748 H 110.3685 V 28.015998 h 2.95363 z m -5.41499,-7.512488 q 0,1.112961 -0.40665,2.054698 -0.38526,0.920333 -1.11297,1.583829 -0.7277,0.663496 -1.75505,1.027349 -1.02735,0.363852 -2.29013,0.363852 -1.26278,0 -2.29013,-0.363852 -1.027352,-0.363853 -1.755057,-1.027349 -0.727706,-0.663496 -1.134365,-1.583829 -0.385255,-0.941737 -0.385255,-2.054698 v -6.07848 q 0,-1.112961 0.385255,-2.033294 0.406659,-0.941737 1.134365,-1.605233 0.727705,-0.663496 1.755057,-1.027349 1.02735,-0.363852 2.29013,-0.363852 1.26278,0 2.29013,0.363852 1.02735,0.363853 1.75505,1.027349 0.72771,0.663496 1.11297,1.605233 0.40665,0.920333 0.40665,2.033294 z m -8.17598,-0.321046 q 0,1.284186 0.6635,2.011891 0.66349,0.727705 1.94768,0.727705 1.28418,0 1.94768,-0.727705 0.6635,-0.727705 0.6635,-2.011891 v -5.436388 q 0,-1.284185 -0.6635,-2.011891 -0.6635,-0.727705 -1.94768,-0.727705 -1.28419,0 -1.94768,0.727705 -0.6635,0.727706 -0.6635,2.011891 z m 34.99407,6.570751 h -18.62069 v -2.611178 h 7.91914 v -2.739597 h -6.18549 v -7.191441 h 12.19976 V 31.119448 H 117.83819 V 28.50827 h 15.15339 v 7.170038 h -12.19977 v 2.011891 h 12.56362 v 2.611178 h -6.33531 v 2.739597 h 7.70511 z m 12.97028,-1.369798 q -1.07015,-1.326992 -2.03329,-2.48276 -0.94174,-1.17717 -1.75506,-2.268728 -0.21403,-0.278241 -0.40666,-0.535078 -0.17122,-0.27824 -0.32104,-0.577883 -0.32105,0.599286 -0.72771,1.112961 -0.83472,1.091558 -1.99049,2.41855 -1.13436,1.326992 -2.22592,2.632581 l -2.01189,-2.118907 q 1.26278,-1.498217 2.43995,-2.97503 1.19858,-1.498217 2.16172,-2.868016 0.40665,-0.577883 0.62069,-1.284186 0.21403,-0.706302 0.21403,-1.583829 V 32.78889 h -4.47325 v -2.611179 h 4.47325 v -2.35434 h 2.99643 v 2.35434 h 4.38764 v 2.611179 h -4.38764 v 0.963139 q 0,0.877527 0.21403,1.583829 0.21403,0.706303 0.59929,1.284186 0.92033,1.391202 1.92628,2.782403 1.02735,1.391202 2.24732,2.868015 z m 6.07848,2.632581 h -2.95363 V 28.015998 h 2.95363 z m 19.36981,0 h -2.95362 V 28.015998 h 2.95362 v 6.848992 h 2.35434 v 2.825209 h -2.35434 z m -4.8799,-7.255651 h -2.95363 V 31.54751 h -8.15458 v -2.611178 h 11.10821 z m 1.07015,4.837101 h -12.86326 v -2.611178 h 3.4673 v -5.992868 h 2.99644 v 5.992868 h 6.39952 z" id="text1-8-2" aria-label="내이로치과 &#10;" /> <g id="text3-4-8" style="font-size:6.0108px;line-height:0;font-family:'Yu Gothic';letter-spacing:0.45081px;white-space:pre;inline-size:109.663;fill:#231f20;stroke-width:0.45081" transform="matrix(1.1869289,0,0,1.1869289,62.152702,-37.340729)" aria-label="NAYRO DENTISTRY"> <path style="font-weight:bold;font-family:esamanru;" d="m 24.110753,82.016965 h -1.412538 l -1.063911,-1.977554 q -0.08415,-0.15628 -0.156281,-0.282507 -0.06612,-0.132238 -0.132238,-0.258465 -0.06612,-0.126226 -0.138248,-0.252453 -0.06612,-0.126227 -0.144259,-0.282508 v 3.053487 h -1.310355 v -4.826673 h 1.412538 l 1.340409,2.458417 q 0.114205,0.198357 0.198356,0.354638 0.09016,0.15628 0.204367,0.366658 v -3.179713 h 1.20216 z m 5.848506,0 H 28.642894 L 28.3123,80.935021 h -1.7251 l -0.360648,1.081944 h -1.316365 l 1.604884,-4.826673 h 1.95351 z M 28.01176,79.937228 27.753296,79.071673 q -0.06612,-0.228411 -0.138249,-0.474854 -0.06612,-0.252453 -0.114205,-0.480864 -0.0541,0.228411 -0.132238,0.480864 -0.07814,0.246443 -0.15027,0.474854 l -0.294529,0.865555 z m 5.000984,2.079737 h -1.20216 v -1.881381 l -2.001596,-2.939281 h 1.442592 l 1.160084,1.761164 1.160084,-1.761164 h 1.442592 l -2.001596,2.939281 z m 7.393279,0 h -1.412538 l -0.877577,-1.526744 h -1.099977 v 1.526744 h -1.202159 v -4.826673 h 3.354026 q 0.390702,0 0.631134,0.246443 0.246443,0.240432 0.246443,0.631134 v 1.544776 q 0,0.318572 -0.168303,0.540972 -0.162291,0.216388 -0.432777,0.30054 z m -1.562808,-2.608688 v -1.136041 h -1.827284 v 1.136041 z m 6.684008,1.731111 q 0,0.390702 -0.246443,0.631134 -0.240432,0.246443 -0.631134,0.246443 h -2.63273 q -0.390702,0 -0.637145,-0.246443 -0.240432,-0.240432 -0.240432,-0.631134 v -3.071519 q 0,-0.390702 0.240432,-0.631134 0.246443,-0.246443 0.637145,-0.246443 h 2.63273 q 0.390702,0 0.631134,0.246443 0.246443,0.240432 0.246443,0.631134 z m -1.20216,-0.204367 v -2.662785 h -1.983564 v 2.662785 z" id="path1" /> <path style="font-weight:500;font-family:esamanru;" d="m 52.758222,80.941031 q 0,0.210378 -0.07814,0.390702 -0.07213,0.180324 -0.204367,0.312562 -0.132238,0.132238 -0.312562,0.204367 -0.180324,0.07814 -0.390702,0.07814 h -3.113594 v -4.736511 h 3.113594 q 0.210378,0 0.390702,0.07814 0.180324,0.07213 0.312562,0.204367 0.132238,0.132237 0.204367,0.312561 0.07814,0.180324 0.07814,0.390702 z m -1.057901,0.240432 q 0.09617,0 0.162291,-0.06612 0.06612,-0.06612 0.06612,-0.162292 v -2.789011 q 0,-0.09617 -0.06612,-0.162292 -0.06612,-0.06612 -0.162291,-0.06612 h -2.211974 v 3.245832 z m 5.764361,0.74534 h -2.861141 q -0.144259,0 -0.270486,-0.0541 -0.126227,-0.0541 -0.2224,-0.15027 -0.09016,-0.09016 -0.15027,-0.216388 -0.0541,-0.126227 -0.0541,-0.276497 v -3.342005 q 0,-0.15027 0.0541,-0.276497 0.06011,-0.126227 0.15027,-0.216389 0.09617,-0.09617 0.2224,-0.150269 0.126227,-0.0541 0.270486,-0.0541 h 2.740925 v 0.745339 h -2.500493 q -0.04809,0 -0.07814,0.03005 -0.03005,0.03005 -0.03005,0.07814 v 1.009814 h 2.458417 v 0.745339 h -2.458417 v 1.27429 q 0,0.04809 0.03005,0.07814 0.03005,0.03005 0.07814,0.03005 h 2.620709 z m 5.109185,0 h -1.172106 l -1.989575,-3.846912 q 0,0.168302 0,0.37868 0.006,0.204367 0.006,0.420756 0.006,0.210378 0.006,0.420756 0.006,0.204367 0.006,0.37267 v 2.25405 h -0.82949 v -4.736511 h 1.172106 l 1.971542,3.672599 v -3.672599 h 0.829491 z m 3.245835,0 h -0.82949 v -3.991172 h -1.382484 v -0.745339 h 3.594458 v 0.745339 h -1.382484 z m 3.245835,0 h -0.82949 v -4.736511 h 0.82949 z m 4.952897,-0.697253 q 0,0.15027 -0.06011,0.276497 -0.0541,0.126226 -0.15027,0.216388 -0.09016,0.09617 -0.216388,0.15027 -0.126227,0.0541 -0.270486,0.0541 h -2.434374 q -0.14426,0 -0.270486,-0.0541 -0.126227,-0.0541 -0.2224,-0.15027 -0.09016,-0.09016 -0.15027,-0.216388 -0.0541,-0.126227 -0.0541,-0.276497 v -0.889599 h 0.82949 v 0.733318 q 0,0.04809 0.03005,0.07814 0.03005,0.03005 0.07814,0.03005 h 1.95351 q 0.04809,0 0.07814,-0.03005 0.03005,-0.03005 0.03005,-0.07814 v -1.166095 q 0,-0.04809 -0.03005,-0.07814 -0.03005,-0.03005 -0.07814,-0.03005 h -2.163888 q -0.14426,0 -0.270486,-0.0541 -0.126227,-0.0541 -0.2224,-0.144259 -0.09016,-0.09617 -0.15027,-0.2224 -0.0541,-0.126226 -0.0541,-0.276496 v -1.214182 q 0,-0.15027 0.0541,-0.276497 0.06011,-0.126227 0.15027,-0.216389 0.09617,-0.09617 0.2224,-0.150269 0.126226,-0.0541 0.270486,-0.0541 h 2.344212 q 0.144259,0 0.270486,0.0541 0.126226,0.0541 0.216388,0.150269 0.09617,0.09016 0.15027,0.216389 0.06011,0.126227 0.06011,0.276497 v 0.745339 h -0.82949 v -0.589058 q 0,-0.04809 -0.03005,-0.07814 -0.03005,-0.03005 -0.07814,-0.03005 h -1.863348 q -0.04809,0 -0.07814,0.03005 -0.03005,0.03005 -0.03005,0.07814 v 0.90162 q 0,0.04809 0.03005,0.07814 0.03005,0.03005 0.07814,0.03005 h 2.163888 q 0.144259,0 0.270486,0.0541 0.126226,0.0541 0.216388,0.15027 0.09617,0.09016 0.15027,0.216389 0.06011,0.126227 0.06011,0.276497 z m 3.197741,0.697253 h -0.82949 v -3.991172 h -1.382484 v -0.745339 h 3.594458 v 0.745339 h -1.382484 z m 6.263256,0 H 82.541747 L 81.561986,80.009357 H 80.46201 v 1.917446 h -0.829491 v -4.736511 h 2.867152 q 0.144259,0 0.270486,0.0541 0.126227,0.0541 0.216389,0.150269 0.09617,0.09016 0.15027,0.216389 0.06011,0.126227 0.06011,0.276497 v 1.42456 q 0,0.15027 -0.06011,0.276496 -0.0541,0.126227 -0.15027,0.2224 -0.09016,0.09016 -0.216389,0.144259 -0.126227,0.0541 -0.270486,0.0541 h -0.01803 z m -1.220192,-2.662785 q 0.04809,0 0.07814,-0.03005 0.03005,-0.03005 0.03005,-0.07814 v -1.111998 q 0,-0.04809 -0.03005,-0.07814 -0.03005,-0.03005 -0.07814,-0.03005 H 80.46201 v 1.328387 z m 4.267666,2.662785 h -0.841512 v -1.80324 l -1.815261,-2.933271 h 0.955717 l 1.2803,2.121813 1.27429,-2.121813 h 0.961728 l -1.815262,2.933271 z" id="path2" /> </g> </g> </svg></div>
+  <div class="hr">
+    <div class="mode" id="mode"><button data-m="w" class="on">대기실 편성</button><button data-m="r">진료실 편성</button></div>
+    <button class="allb" id="allBtn">전체 보기</button>
+    <div class="onair"><i></i>NAYRO<span class="ai">AI</span>TV</div>
+  </div>
+</header>
+
+<style>
+.body{display:grid;grid-template-columns:1312px 1fr;gap:32px;padding:4px 64px 32px;min-height:0;overflow:hidden}
+.stage{position:relative;border-radius:40px;overflow:hidden;transition:background-color .9s ease,color .9s ease}
+.blob{position:absolute;border-radius:50%;opacity:.16;background:#fff;transition:transform 1.4s ease}
+.b1{width:780px;height:780px;right:-220px;top:-280px}
+.b2{width:440px;height:440px;left:-150px;bottom:-220px}
+.sl{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) 460px;align-items:center;gap:40px;padding:64px 80px 100px}
+.sl .tx,.sl .art{opacity:0;transition:opacity .7s ease,transform .7s ease}
+.sl .tx{transform:translateY(30px)}
+.sl .art{transform:scale(.94);transition-delay:.15s}
+.sl.in .tx,.sl.in .art{opacity:1;transform:none}
+.tag{display:inline-flex;align-items:center;gap:10px;padding:10px 22px;border-radius:999px;font-size:22px;font-weight:700;margin-bottom:30px}
+.sl h2{margin:0 0 26px;font-size:72px;line-height:1.12;font-weight:800;letter-spacing:-.025em}
+.sl p{margin:0;font-size:33px;line-height:1.5;font-weight:500;max-width:680px}
+.sl p+p{margin-top:14px}
+.sub{font-size:26px!important;opacity:.8}
+.sl ul{margin:26px 0 0;padding:0;list-style:none;display:grid;gap:16px;max-width:700px}
+.sl li{font-size:28px;line-height:1.35;font-weight:600;display:grid;grid-template-columns:40px 1fr;gap:12px}
+.sl li::before{content:"";width:14px;height:14px;border-radius:50%;background:currentColor;opacity:.55;margin-top:14px}
+.sl li.n{grid-template-columns:52px 1fr}
+.sl li.n::before{display:none}
+.sl li em{font-style:normal;font-weight:800;opacity:.45}
+.src{position:absolute;left:80px;bottom:44px;font-size:19px;opacity:.72;max-width:960px}
+.art svg{width:100%;height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.18))}
+.ph{display:grid;gap:22px}
+.ph figure{margin:0;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 30px 50px rgba(0,0,0,.18);color:var(--ink)}
+.ph img{display:block;width:100%;max-height:300px;object-fit:cover}
+.ph figcaption{font-size:22px;font-weight:700;padding:14px 22px}
+.price{display:flex;flex-wrap:wrap;gap:18px;margin:6px 0 24px}
+.price div{background:rgba(255,255,255,.6);border-radius:24px;padding:16px 28px;color:var(--ink)}
+.price span{display:block;font-size:22px;font-weight:700;opacity:.65}
+.price b{font-size:44px;font-weight:800;letter-spacing:-.02em}
+.pane{background:#fff;color:var(--ink);border-radius:32px;padding:22px 36px;box-shadow:0 30px 44px rgba(0,0,0,.16)}
+.pane .r{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:17px 0;border-bottom:2px solid #f1ede4;font-size:29px}
+.pane .r:last-child{border:0}
+.pane .r span{font-weight:700;color:#8a93a6}
+.pane .r b{font-weight:800}
+.pane .off b{color:var(--red)}
+.pane .r.today{background:#1d3557;color:#fff;border-radius:18px;margin:4px -18px;padding:17px 18px;border:0}.pane .r.today span{color:#ffd166}.pane .r.today.off b{color:#ffb4b4}.pane .r em{font-style:normal;font-size:18px;font-weight:800;background:#ffd166;color:#1d3557;border-radius:999px;padding:3px 12px;margin-left:12px;vertical-align:3px}
+.steps{display:grid;gap:14px}
+.steps div{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:18px;background:#fff;color:var(--ink);border-radius:24px;padding:18px 24px;font-size:28px;font-weight:700;box-shadow:0 18px 30px rgba(0,0,0,.12)}
+.steps i{font-style:normal;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:28px;font-weight:800;color:#fff}
+.steps small{display:block;font-size:20px;color:var(--soft);font-weight:600}
+.sl.wide{grid-template-columns:minmax(0,1fr) 600px;padding-right:56px}
+.hero{margin:0;border-radius:32px;overflow:hidden;box-shadow:0 30px 50px rgba(0,0,0,.2)}.hero img{display:block;width:100%;height:auto}
+.emo{position:relative;width:440px;height:440px;margin:auto}.emo::before{content:"";position:absolute;inset:30px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.35),rgba(255,255,255,0) 70%)}.emo img{position:absolute;height:auto;filter:drop-shadow(0 18px 24px rgba(0,0,0,.18));animation:bob 4.5s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-10px)}}
+.big{font-size:190px;font-weight:900;line-height:.9;letter-spacing:-.05em;text-align:center}
+.big small{display:block;font-size:40px;font-weight:700;letter-spacing:0;margin-top:20px;opacity:.8}
+.dots{position:absolute;right:56px;top:40px;display:flex;gap:9px}
+.dots i{width:11px;height:11px;border-radius:6px;background:currentColor;opacity:.3;transition:width .5s,opacity .5s}
+.dots i.on{width:40px;opacity:.9}
+</style>
+<div class="body">
+  <section class="stage" id="stage">
+    <div class="blob b1"></div><div class="blob b2"></div>
+    <div id="slides"></div>
+    <div class="dots" id="dots"></div>
+  </section>
+
+<style>
+.side{display:grid;grid-template-rows:auto auto 1fr;gap:24px;min-height:0}
+.card{background:var(--card);border-radius:32px;padding:26px 36px}
+.time{white-space:nowrap;font-size:104px;font-weight:800;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.time small{font-size:34px;font-weight:700;color:var(--soft);margin-right:14px;vertical-align:.9em}
+.day{font-size:28px;font-weight:600;color:var(--soft);margin-top:12px}
+.wx{display:grid;grid-template-columns:96px 1fr;gap:20px;align-items:center}
+.wx svg{width:96px;height:96px}
+.deg{font-size:64px;font-weight:800;line-height:1}
+.wxd{font-size:22px;color:var(--soft);font-weight:600;margin-top:6px}
+.hours{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px;padding-top:16px;border-top:2px solid #efece6;text-align:center}
+.hours div{font-size:20px;color:var(--soft);font-weight:600}
+.hours b{display:block;font-size:28px;color:var(--ink);margin-top:4px}
+.next h3{margin:0 0 18px;font-size:22px;color:var(--soft);font-weight:700}
+.q{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.q li{display:grid;grid-template-columns:14px 1fr;gap:16px;align-items:center;font-size:25px;font-weight:700;line-height:1.3}
+.q li i{width:14px;height:14px;border-radius:50%}
+.q li span{display:block;font-size:18px;color:var(--soft);font-weight:600}
+.mock{font-size:16px;color:var(--soft);margin-top:18px}
+</style>
+  <aside class="side">
+    <div class="card" id="clockCard" title="다음 화면"><div class="time" id="time">--:--</div><div class="day" id="day"></div></div>
+    <div class="card">
+      <div class="wx">
+        <svg id="wxIc" viewBox="0 0 96 96" aria-hidden="true"><circle cx="40" cy="40" r="20" fill="#ffc83d"/><path d="M34 78h40a14 14 0 0 0 0-28 20 20 0 0 0-38-4 16 16 0 0 0-2 32z" fill="#dfe6f0"/></svg>
+        <div><div class="deg" id="wxDeg">--°</div><div class="wxd" id="wxD">서울 중구 · 날씨 불러오는 중</div></div>
+      </div>
+      <div class="hours" id="wxH"></div>
+    </div>
+    <div class="card next">
+      <h3>다음 순서</h3>
+      <ul class="q" id="queue"></ul>
+      <div class="mock" id="syncFoot"></div>
+    </div>
+  </aside>
+</div>
+
+<style>
+.tk{display:flex;align-items:center;background:var(--ink);color:#fff;overflow:hidden}
+.tk b{flex:none;height:100%;display:flex;align-items:center;padding:0 40px 0 64px;background:var(--red);font-size:26px;font-weight:800}
+.lane{flex:1;overflow:hidden}
+.run{display:inline-block;white-space:nowrap;font-size:29px;font-weight:500;padding-left:100%;animation:run 80s linear infinite}
+.run span{margin-right:90px}
+.run span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--red);margin-right:22px;vertical-align:middle}
+@keyframes run{to{transform:translateX(-100%)}}
+</style>
+<footer class="tk"><b>오늘의 뉴스</b><div class="lane"><div class="run" id="run"></div></div></footer>
+</div>
+
+<style>
+.allb{font:inherit;font-size:19px;font-weight:700;border:0;border-radius:999px;padding:12px 22px;background:#e8e5df;color:var(--soft);cursor:pointer}
+.stage{cursor:pointer}
+#ov{position:fixed;inset:0;z-index:50;background:#f3f1ec;overflow:auto;display:none;font-family:inherit}
+#ov.on{display:block}
+.ovh{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 20px;background:#1f2430;color:#fff}
+.ovh b{font-size:18px;margin-right:8px}
+.ovh span{font-size:15px;opacity:.85;margin-right:auto}
+.ovh button{font:inherit;font-size:15px;font-weight:700;border:0;border-radius:999px;padding:9px 16px;background:#3a4152;color:#fff;cursor:pointer}
+.ovh #ovClose{background:#e5383b}
+#ovGrid{display:flex;flex-wrap:wrap;gap:20px;padding:20px;justify-content:center}
+.th{border:0;background:none;padding:0;cursor:pointer;text-align:left;font:inherit;color:#1f2430}
+.th .tv{position:relative;overflow:hidden;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.th .tin{position:absolute;left:0;top:0;transform-origin:0 0;border-radius:40px;overflow:hidden}
+.th .tin .sl .tx,.th .tin .sl .art{transition:none}
+.th>span{display:block;margin-top:8px;font-size:14px;font-weight:600}
+.th>span b{display:inline-block;min-width:26px;color:#e5383b}
+</style>
+<div id="ov"><div class="ovh"><b>전체 보기</b><span id="ovMode"></span>
+<span id="syncSt" style="margin:0 8px 0 0;opacity:.75;font-size:13px"></span><button id="ovSw">편성 바꾸기</button><button id="ovPrev">◀ 전날</button><span id="ovDay" style="margin:0;opacity:1"></span><button id="ovNext">다음날 ▶</button><button id="ovToday">오늘</button><button id="ovClose">닫기 ✕</button></div>
+<div id="ovGrid"></div></div>
+<script>
+{
+const IMG={lido:"{{lido}}",slow:"{{slow}}",osstem:"{{osstem}}",dentium:"{{dentium}}",scanA:"{{scanA}}",scanB:"{{scanB}}",botox:"{{botox}}",vol:"{{vol}}",vold:"{{vold}}",F10:"{{F10}}",F01:"{{F01}}",GS04:"{{GS04}}",GS05:"{{GS05}}",GS06:"{{GS06}}",GH01:"{{GH01}}",GH02:"{{GH02}}",GH03:"{{GH03}}",GH04:"{{GH04}}",GN01:"{{GN01}}",GN02:"{{GN02}}",GN03:"{{GN03}}",GN04:"{{GN04}}",GN05:"{{GN05}}",GN06:"{{GN06}}",GN07:"{{GN07}}",GR01:"{{GR01}}",GR02:"{{GR02}}",GR03:"{{GR03}}",GR04:"{{GR04}}",GC01:"{{GC01}}",GC02:"{{GC02}}",GC03:"{{GC03}}",GF11:"{{GF11}}",GF12:"{{GF12}}",GT01:"{{GT01}}",GT02:"{{GT02}}",GT03:"{{GT03}}",GT04:"{{GT04}}",GT05:"{{GT05}}",GT06:"{{GT06}}",GT07:"{{GT07}}",GT08:"{{GT08}}",GI01:"{{GI01}}",GI02:"{{GI02}}",GI03:"{{GI03}}",GI04:"{{GI04}}",GI05:"{{GI05}}",GP03:"{{GP03}}",GP04:"{{GP04}}",GS01:"{{GS01}}",GS02:"{{GS02}}",GS03:"{{GS03}}",F02:"{{F02}}",F03:"{{F03}}",F04:"{{F04}}",F05:"{{F05}}",F06:"{{F06}}",F07:"{{F07}}",F08:"{{F08}}",F09:"{{F09}}"};
+const EMO=/*EMO*/{};
+const A={
+tooth:`<svg viewBox="0 0 400 420"><defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e6eef5"/></linearGradient></defs><path d="M200 60c-46-38-142-40-158 46-12 64 22 104 32 172 10 64 22 122 58 122 32 0 26-92 68-92s36 92 68 92c36 0 48-58 58-122 10-68 44-108 32-172-16-86-112-84-158-46z" fill="url(#tg)"/><path d="M110 110c22-22 62-26 82-8" stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round"/><g fill="#7fd1e3"><circle cx="330" cy="70" r="16"/><circle cx="360" cy="130" r="9"/><circle cx="60" cy="330" r="12"/></g></svg>`,
+moon:`<svg viewBox="0 0 400 400"><path d="M250 70a140 140 0 1 0 90 230A120 120 0 0 1 250 70z" fill="#fff"/><g fill="#ffd166"><path d="M90 90l8 20 20 8-20 8-8 20-8-20-20-8 20-8z"/><path d="M330 120l6 15 15 6-15 6-6 15-6-15-15-6 15-6z"/></g><g font-family="Pretendard,sans-serif" font-weight="800" fill="#fff" opacity=".85"><text x="290" y="220" font-size="44">z</text><text x="322" y="180" font-size="58">z</text><text x="358" y="130" font-size="72">Z</text></g></svg>`,
+shine:`<svg viewBox="0 0 400 400"><path d="M70 170q130 110 260 0q-14 130-130 130T70 170z" fill="#fff"/><path d="M96 186q104 70 208 0v26q-104 62-208 0z" fill="#f7f3ef"/><g stroke="#ead9cf" stroke-width="4"><path d="M150 205v34M200 214v34M250 205v34"/></g><g fill="#ffd166"><path d="M320 60l12 32 32 12-32 12-12 32-12-32-32-12 32-12z"/><path d="M90 70l7 19 19 7-19 7-7 19-7-19-19-7 19-7z"/><path d="M340 280l6 16 16 6-16 6-6 16-6-16-16-6 16-6z"/></g></svg>`,
+news:`<svg viewBox="0 0 400 360"><rect x="40" y="40" width="300" height="250" rx="26" fill="#fff"/><rect x="80" y="84" width="150" height="100" rx="12" fill="#e5383b" opacity=".85"/><g fill="#c9ced8"><rect x="250" y="84" width="60" height="16" rx="8"/><rect x="250" y="116" width="60" height="16" rx="8"/><rect x="250" y="148" width="60" height="16" rx="8"/><rect x="80" y="208" width="230" height="16" rx="8"/><rect x="80" y="240" width="170" height="16" rx="8"/></g><rect x="300" y="250" width="70" height="70" rx="35" fill="#ffd166"/></svg>`,
+badge:`<svg viewBox="0 0 400 420"><circle cx="200" cy="170" r="130" fill="#fff"/><circle cx="200" cy="170" r="100" fill="none" stroke="#d4a72c" stroke-width="10"/><path d="M130 280l-30 110 60-30 40 50 0-100zM270 280l30 110-60-30-40 50 0-100z" fill="#d4a72c"/><path d="M200 105c-14-11-42-12-47 14-3 19 7 31 10 51 3 19 6 36 17 36 9 0 8-27 20-27s11 27 20 27c11 0 14-17 17-36 3-20 13-32 10-51-5-26-33-25-47-14z" fill="#1d3557"/></svg>`,
+jaw:`<svg viewBox="0 0 400 420"><path d="M210 40c-90 0-150 64-150 150 0 50 18 84 40 110l10 70c4 26 30 40 60 40h70c40 0 70-30 76-70l8-60c30-30 46-70 46-110 0-80-70-130-160-130z" fill="#fff"/><path d="M250 250c30-6 52-30 56-62l-6-40c-28 8-48 30-54 60z" fill="#ff8a7a" opacity=".9"/><path d="M140 90c40-30 110-34 150-6-10 34-40 56-76 62-34-6-60-26-74-56z" fill="#ff8a7a" opacity=".6"/><g font-family="Pretendard,sans-serif" font-weight="800" fill="#7a2e26" font-size="24"><text x="190" y="128">측두근</text><text x="236" y="222">교근</text></g></svg>`,
+room:`<svg viewBox="0 0 400 380"><rect x="30" y="60" width="340" height="270" rx="26" fill="#fff"/><path d="M200 60v270" stroke="#e7e2d8" stroke-width="14"/><g fill="#c8d6e8"><path d="M70 250c0-30 24-46 56-46h30v70H90c-12 0-20-8-20-24z"/><path d="M240 250c0-30 24-46 56-46h30v70h-66c-12 0-20-8-20-24z"/></g><g fill="#1d3557"><circle cx="106" cy="160" r="16"/><circle cx="276" cy="160" r="16"/></g></svg>`,
+alert:`<svg viewBox="0 0 400 400"><rect x="60" y="40" width="280" height="330" rx="30" fill="#fff"/><rect x="140" y="20" width="120" height="50" rx="16" fill="#ffd166"/><g fill="#e5383b"><rect x="186" y="120" width="28" height="130" rx="14"/><circle cx="200" cy="300" r="18"/></g></svg>`,
+scan:``
+};
+const C={teal:["#0f6e7d","#fff","rgba(255,255,255,.18)"],sea:["#2a9d8f","#fff","rgba(255,255,255,.18)"],sky:["#8ecae6","#13324a","rgba(19,50,74,.1)"],navy:["#1d3557","#fff","rgba(255,255,255,.15)"],plum:["#6d597a","#fff","rgba(255,255,255,.15)"],sand:["#f6efe3","#1d3557","rgba(29,53,87,.08)"],sun:["#ffd166","#1d3557","rgba(29,53,87,.1)"],coral:["#e76f51","#fff","rgba(255,255,255,.18)"],peach:["#f4a261","#3a1f0b","rgba(58,31,11,.1)"],ink:["#161a24","#fff","rgba(229,56,59,.9)"],mint:["#d8f3dc","#1b4332","rgba(27,67,50,.08)"],lav:["#e8e1f0","#2b1d3f","rgba(43,29,63,.08)"],ice:["#dbe7f0","#14213d","rgba(20,33,61,.08)"],brick:["#c8553d","#fff","rgba(255,255,255,.18)"],violet:["#5e548e","#fff","rgba(255,255,255,.15)"],deep:["#264653","#fff","rgba(255,255,255,.15)"]};
+const TIP="오늘의 치아 상식";
+const P={
+tips:[
+ {c:"teal",tag:TIP,short:"고불소 치약",hero:IMG.GT01,heroAlt:"1,450ppm 치약과 칫솔, 보호막 속 치아",title:"치약 고를 땐<br>불소 함량을 보세요",body:"불소 함량이 높을수록 충치 예방 효과가 큽니다. 성인은 1,450ppm 고불소 치약을 권해요.",src:"만 6세 이하는 완두콩 크기만큼, 삼키지 않도록 보호자가 지도해 주세요.",bigTxt:["1,450","ppm 고불소 치약"]},
+ {c:"sky",tag:TIP,short:"구강세정기",hero:IMG.GT02,heroAlt:"구강세정기",title:"구강세정기,<br>들어보셨나요?",body:"물줄기를 쏘아 치아 사이와 잇몸을 씻어 내는 구강위생용품입니다.",list:["잇몸 마사지","큰 음식물 찌꺼기 제거","단, 치실·치간칫솔을 대신할 수는 없어요"]},
+ {c:"sea",tag:TIP,short:"치실·치간칫솔",hero:IMG.GT03,heroAlt:"치실과 치간칫솔 세 개",title:"칫솔만으론<br>치아 사이가 안 닦여요",body:"치아 사이는 치실이나 치간칫솔로 하루 한 번 닦아 주세요. 틈이 넓은 곳은 치간칫솔이 편해요.",bigTxt:["하루 1번","치아 사이 청소"]},
+ {c:"navy",tag:TIP,short:"자기 전 양치",hero:IMG.GT04,heroAlt:"컵에 꽂힌 칫솔과 초승달",title:"가장 중요한 양치는<br>자기 전 양치",body:"잠든 동안엔 침이 줄어 세균이 늘어납니다. 자기 전 양치 후엔 아무것도 먹지 마세요.",bigTxt:["취침 전","하루 중 가장 중요한 양치"]},
+ {c:"peach",tag:TIP,short:"산성 음료",hero:IMG.GT05,heroAlt:"탄산음료와 주스, 그 앞의 물 한 잔",title:"탄산·주스,<br>홀짝홀짝 마시지 마세요",body:"산성 음료를 홀짝홀짝 오래 마시면 치아가 산에 오래 노출됩니다. 마신 뒤엔 물로 입을 헹궈 주세요.",bigTxt:["물 헹굼","마신 뒤 바로"]},
+ {c:"lav",tag:TIP,short:"혀 클리닝",hero:IMG.GT06,heroAlt:"U자형 혀 클리너",title:"입냄새가 걱정되면<br>혀도 닦아 주세요",body:"혀 뒤쪽에 쌓인 설태는 입냄새의 흔한 원인입니다. 혀클리너로 안쪽에서 바깥쪽으로 부드럽게 닦아 주세요.",bigTxt:["혀","설태 관리"]},
+ {c:"ice",tag:TIP,short:"입마름",hero:IMG.GT07,heroAlt:"빨대로 물을 마시는 치아",title:"입이 자주<br>마르시나요?",body:"침은 충치를 막는 천연 보호막입니다. 물을 자주 마시고, 입마름이 계속되면 진료 때 말씀해 주세요.",bigTxt:["침","천연 보호막"]},
+ {c:"mint",tag:TIP,short:"칫솔질 각도",hero:IMG.GT08,heroAlt:"잇몸선에 45도로 댄 칫솔",title:"칫솔은 잇몸선에<br>45도로",body:"칫솔모를 치아와 잇몸 경계에 45도로 대고 짧게 진동하듯 닦으면 잇몸 근처 치태가 잘 빠집니다.",bigTxt:["45°","잇몸선을 향해"]}
+],
+ins:[
+ {c:"brick",tag:"건강보험 안내",short:"스케일링 보험",hero:IMG.GI01,heroAlt:"깨끗한 치아와 스케일러, 동그라미 친 달력",title:"스케일링 보험,<br>매년 1번 챙기세요",body:"만 19세 이상은 1년에 한 번 건강보험으로 스케일링을 받을 수 있어요. 매년 1월 1일 새로 생기고 다음 해로 넘어가지 않습니다.",bigTxt:["연 1회","만 19세 이상"]},
+ {c:"sun",tag:"건강보험 안내",short:"어금니 홈메우기",hero:IMG.GI02,heroAlt:"실란트로 홈이 메워진 어금니",title:"어금니 홈메우기,<br>보험이 됩니다",body:"충치 없는 큰어금니의 홈을 미리 메워 충치를 막아요. 만 18세 이하는 진료비의 10%만 부담합니다.",bigTxt:["10%","만 18세 이하 본인부담"]},
+ {c:"sky",tag:"건강보험 안내",short:"어린이 레진",hero:IMG.GI03,heroAlt:"치아색으로 때운 어금니",title:"아이 영구치 충치,<br>레진도 보험 적용",body:"만 12세 이하 아이의 영구치 충치는 치아색 레진 치료에 건강보험이 적용됩니다.",bigTxt:["만 12세","이하 영구치"]},
+ {c:"peach",tag:"건강보험 안내",short:"보험 틀니",hero:IMG.GI04,heroAlt:"케이스에 담긴 틀니",title:"만 65세 이상,<br>틀니도 건강보험",body:"완전틀니와 고리형 부분틀니는 7년에 한 번, 비용의 30%만 부담하고 만들 수 있어요.",bigTxt:["7년","마다 1회 · 본인부담 30%"]},
+ {c:"mint",tag:"건강보험 안내",short:"국가 구강검진",hero:IMG.GI05,heroAlt:"검진 도구와 체크리스트",title:"국가건강검진에<br>구강검진도 있어요",body:"2년마다 받는 국가건강검진에 구강검진이 포함됩니다. 올해 대상이시라면 치과에서 함께 받아 보세요.",bigTxt:["2년","마다 무료 검진"]}
+],
+proc:[
+ {c:"deep",tag:"치료 과정 안내",short:"임플란트 과정",title:"임플란트는<br>이렇게 진행돼요",body:"뼈와 단단히 붙을 때까지 기다리는 기간이 있어 보통 몇 달이 걸립니다.",steps:[["정밀 검진 · CT 촬영",""],["임플란트 식립",""],["뼈와 붙는 기간",""],["보철물 연결",""]]},
+ {c:"violet",tag:"치료 과정 안내",short:"신경치료 횟수",title:"신경치료는 왜<br>여러 번 오나요?",body:"치아 속 신경관을 깨끗이 소독하고 염증이 가라앉은 것을 확인한 뒤 채워야 재발을 줄일 수 있어요.",steps:[["신경 제거 · 소독",""],["염증 가라앉는지 확인",""],["신경관 채우기",""],["크라운으로 보호",""]]},
+ {c:"plum",tag:"치료 과정 안내",short:"사랑니 발치",hero:IMG.GP03,heroAlt:"옆 치아를 미는 누운 사랑니",title:"사랑니,<br>꼭 빼야 하나요?",body:"바르게 나서 잘 닦인다면 그대로 두기도 합니다. 이럴 땐 빼는 것을 권해요.",list:["잇몸이 반복해서 붓고 아플 때","앞 치아에 충치나 잇몸병을 만들 때","칫솔이 닿지 않아 관리가 어려울 때"],bigTxt:["사랑니","상담 후 결정"]},
+ {c:"sand",tag:"내이로치과",short:"세라믹·지르코니아",hero:IMG.GP04,heroAlt:"세라믹 크라운과 색상 가이드",title:"내이로치과는<br>세라믹 보철만",body:"금(골드) 보철 대신 세라믹·지르코니아만 사용합니다. 자연치에 가까운 색으로 티 나지 않게 회복해요.",bigTxt:["Zirconia","세라믹 · 지르코니아"]}
+],
+season:[
+ {mo:[12,1,2],c:"ice",tag:"이 계절 치아 관리",short:"겨울 시린 이",hero:IMG.GS01,heroAlt:"목도리를 두르고 떠는 치아",title:"찬바람에<br>이가 시리다면",body:"겨울엔 찬 공기와 음료에 시린 증상이 더 잘 느껴져요. 시린 증상이 오래가면 원인을 확인해 보세요.",bigTxt:["겨울","시린 이 점검"]},
+ {mo:[11,12],c:"brick",tag:"이 계절 치아 관리",short:"연말 스케일링",hero:IMG.GS02,heroAlt:"마지막 날에 동그라미 친 달력과 칫솔",title:"12월 31일이 지나면<br>올해 스케일링 보험 소멸",body:"올해 아직 스케일링을 안 받으셨다면 연말 전에 받으세요. 다음 해로 넘어가지 않습니다.",bigTxt:["D-day","12월 31일"]},
+ {mo:[1],c:"sea",tag:"이 계절 치아 관리",short:"새해 스케일링",hero:IMG.GS03,heroAlt:"해돋이 앞에서 칫솔을 든 치아",title:"새해 스케일링 보험이<br>새로 생겼어요",body:"만 19세 이상이라면 올해 1번의 스케일링 보험 혜택이 새로 시작됩니다.",bigTxt:["1월 1일","보험 혜택 리셋"]},
+ {mo:[1,2,9,10],c:"sun",tag:"이 계절 치아 관리",short:"명절 전 점검",hero:IMG.GS04,heroAlt:"송편 접시와 치아, 연휴 달력",title:"명절 연휴 전,<br>치과 점검",body:"연휴엔 문 닫는 치과가 많아요. 불편한 곳이 있다면 연휴 전에 미리 확인하세요.",bigTxt:["연휴 전","미리 점검"]},
+ {mo:[12,1,2,7,8],c:"violet",tag:"이 계절 치아 관리",short:"방학 사랑니",hero:IMG.GS05,heroAlt:"얼음주머니를 얹고 쉬는 사랑니",title:"방학은<br>사랑니 빼기 좋은 때",body:"붓기가 가라앉을 시간을 생각하면 방학이 수술 일정 잡기 편해요.",bigTxt:["방학","사랑니 상담"]},
+ {mo:[6,7,8],c:"sky",tag:"이 계절 치아 관리",short:"여름 음료",hero:IMG.GS06,heroAlt:"시원한 음료들 앞의 물병",title:"시원한 음료,<br>자주 마시면?",body:"당이 든 음료를 조금씩 자주 마시면 충치 위험이 커져요. 갈증엔 물을 가까이하세요.",bigTxt:["물","여름 갈증엔"]}
+],
+hist:[
+ {c:"sand",tag:"치과 역사 이야기",short:"워털루 틀니",hero:IMG.GH01,heroAlt:"벨벳 쿠션 위의 19세기 틀니",title:"'워털루 이빨'을<br>아시나요?",body:"19세기 유럽에서는 전쟁터에서 거둔 치아로 틀니를 만들기도 했어요. 워털루 전투 뒤 이런 틀니가 흔해져 '워털루 이빨'이라 불렸습니다.",bigTxt:["1815","워털루 전투"]},
+ {c:"navy",tag:"치과 역사 이야기",short:"마취의 기원",hero:IMG.GH02,heroAlt:"1840년대 유리 에테르 흡입기",title:"마취를 세상에 알린 건<br>치과의사였어요",body:"1846년 미국 치과의사 윌리엄 모턴이 에테르 마취를 공개 시연하며 '아프지 않은 수술'의 시대가 열렸습니다.",bigTxt:["1846","에테르 마취 시연"]},
+ {c:"peach",tag:"치과 역사 이야기",short:"워싱턴의 틀니",hero:IMG.GH03,heroAlt:"상아로 깎은 18세기 틀니",title:"조지 워싱턴의 틀니는<br>나무가 아니었다",body:"미국 초대 대통령의 틀니는 하마 상아, 사람과 동물의 치아, 금속 등으로 만들어졌어요.",bigTxt:["상아","나무 틀니는 오해"]},
+ {c:"mint",tag:"치과 역사 이야기",short:"칫솔의 탄생",hero:IMG.GH04,heroAlt:"대나무 손잡이 옛 칫솔과 요즘 칫솔",title:"솔 달린 칫솔은<br>15세기 중국에서",body:"대나무나 뼈 손잡이에 돼지털을 꽂은 칫솔이 15세기 말 중국에서 만들어졌다고 전해집니다.",bigTxt:["1498","칫솔의 기원"]}
+],
+news:[
+ {c:"lav",tag:"요즘 치과 이야기",short:"체중감량 주사와 입마름",hero:IMG.GN01,heroAlt:"주사 펜과 물 한 잔",title:"체중감량 주사<br>맞고 계신가요?",body:"위고비·마운자로 같은 주사를 맞는 중이라면 입마름이 생길 수 있어요. 물을 자주 마시고, 진료 전에 꼭 알려주세요.",bigTxt:["GLP-1","체중감량 주사"]},
+ {c:"deep",tag:"요즘 치과 이야기",short:"치아 재생 신약",hero:IMG.GN02,heroAlt:"시험관에서 새싹처럼 돋는 치아",title:"치아 재생 신약,<br>일본에서 임상 중",body:"치아 성장을 막는 단백질을 차단하는 약으로, 선천적으로 치아가 없는 아이들을 대상으로 한 시험이 준비되고 있어요.",src:"아직 연구 단계로, 치료로 받을 수는 없습니다.",bigTxt:["TRG035","치아 재생 신약 후보"]},
+ {c:"ice",tag:"요즘 치과 이야기",short:"치과 엑스레이 안전성",hero:IMG.GN03,heroAlt:"방패 안의 파노라마 엑스레이",title:"치과 엑스레이,<br>얼마나 안전할까?",body:"국내 의료방사선 검사 10건 중 1건은 치과지만, 전체 피폭선량에서 치과가 차지하는 비중은 0.6%에 불과해요.",src:"질병관리청 「2025년 국민 의료방사선 평가 연보」",bigTxt:["0.6%","의료방사선 중 치과 비중"]},
+ {c:"plum",tag:"요즘 치과 이야기",short:"치아로 찾은 미지의 인류",hero:IMG.GN04,heroAlt:"발굴 접시 위 고대 치아 네 개",title:"치아 4개로 찾은<br>미지의 인류",body:"중국 남부 동굴에서 나온 약 10만 년 전 치아를 분석하니, 알려진 어떤 인류와도 맞지 않는 계통이 나왔어요.",src:"2026년 11월 학술지 Nature 발표",bigTxt:["10만 년","전의 치아"]},
+ {c:"navy",tag:"요즘 치과 이야기",short:"일각고래 송곳니",hero:IMG.GN05,heroAlt:"긴 엄니를 가진 일각고래",title:"일각고래 뿔의 정체는<br>송곳니",body:"'바다의 유니콘' 일각고래의 긴 뿔은 입술을 뚫고 자란 왼쪽 송곳니예요. 2m 넘게 자라기도 합니다.",src:"2026년 8월 학술지 Nature Communications 연구",bigTxt:["2m+","송곳니 길이"]},
+ {c:"sea",tag:"요즘 치과 이야기",short:"상어 이빨",hero:IMG.GN06,heroAlt:"여러 줄의 이빨을 보이며 웃는 상어",title:"상어 이빨은<br>평생 새로 나요",body:"상어 이빨은 여러 줄로 늘어서 있어 하나가 빠지면 뒷줄 이빨이 앞으로 나옵니다. 평생 수천 개를 갈아 치우기도 해요.",bigTxt:["수천 개","평생 갈아 치우는 이빨"]},
+ {c:"violet",tag:"요즘 치과 이야기",short:"실험실 치아",hero:IMG.GN07,heroAlt:"배양 접시 속 작은 치아와 현미경",title:"실험실에서<br>치아를 키운다?",body:"영국 연구진이 실험실에서 치아가 자라는 데 필요한 환경을 찾아냈어요. 언젠가 충전재 대신 '내 치아'로 메울 날이 올지도 모릅니다.",src:"아직 연구 단계로, 실제 치료까지는 수년이 더 필요합니다.",bigTxt:["Lab","실험실 치아 연구"]}
+],
+post:[
+ {c:"sun",tag:"진료 후 주의사항",short:"발치 후 주의사항",hero:IMG.GR01,heroAlt:"거즈, 얼음주머니, 물과 금지 표시한 빨대·담배",title:"발치 후<br>이렇게 해 주세요",list:["거즈는 30분~1시간 꼭 물고 계세요","침과 피는 뱉지 말고 삼키세요","빨대 사용, 흡연·음주는 피하세요","오늘은 뜨겁고 자극적인 음식을 피하세요"],art:"alert"},
+ {c:"mint",tag:"진료 후 주의사항",short:"임플란트 수술 후",hero:IMG.GR02,heroAlt:"얼음주머니, 죽, 약봉투와 금지 표시한 담배",title:"임플란트 수술 후<br>이렇게 해 주세요",list:["처방약은 정해진 시간에 드세요","첫날은 냉찜질로 붓기를 줄여요","수술 부위로 씹지 마세요","흡연은 회복을 늦춥니다"],art:"alert"},
+ {c:"lav",tag:"진료 후 주의사항",short:"수면진정 후",hero:IMG.GR03,heroAlt:"금지 표시한 자동차 열쇠와 맞잡은 손, 침대",title:"진정(수면) 치료 후<br>이렇게 해 주세요",list:["오늘은 운전·기계 조작을 하지 마세요","보호자와 함께 귀가하세요","중요한 결정이나 서명은 내일로 미루세요","집에서 충분히 쉬세요"],art:"moon"},
+ {c:"peach",tag:"진료 후 주의사항",short:"미백 후",hero:IMG.GR04,heroAlt:"피할 음식과 괜찮은 음식",title:"치아미백 후<br>이렇게 해 주세요",list:["커피·와인·카레 등 색이 진한 음식은 잠시 피하세요","담배는 착색을 일으켜요","시린 느낌은 대부분 며칠 안에 사라져요"],art:"shine"}
+],
+clinic:[
+ {c:"sand",tag:"원내 안내",short:"네이버 예약",hero:IMG.GC01,heroAlt:"달력에 예약 표시가 된 스마트폰",title:"예약·변경은<br>네이버에서 편하게",body:"네이버에서 '내이로치과'를 검색해 예약 버튼을 누르면 예약과 변경을 할 수 있어요.",bigTxt:["N","네이버 예약"]},
+ {c:"ice",tag:"원내 안내",short:"주차 안내",off:1,hero:IMG.GC02,heroAlt:"주차칸에 세운 자동차",title:"주차 안내",body:"주차 위치와 무료 시간을 여기에 표시합니다.",src:"원장님이 입력할 칸",bigTxt:["P","주차"]},
+ {c:"mint",tag:"원내 안내",short:"와이파이",off:1,hero:IMG.GC03,heroAlt:"소파 위에 뜬 와이파이 표시",title:"대기 중엔<br>와이파이를 쓰세요",body:"와이파이 이름과 비밀번호를 여기에 표시합니다.",src:"원장님이 입력할 칸",bigTxt:["Wi-Fi","무료 와이파이"]}
+]};
+const S=[
+ {m:"w",tag:"의료진 소개",bg:"#1d3557",fg:"#fff",chip:"rgba(255,255,255,.15)",short:"통합치의학과 전문의",title:"통합치의학과<br>치과전문의 진료",body:"대표원장 이건주 · Gunjoo Lee, D.D.S.",list:["보건복지부 인증 통합치의학과 치과전문의","대한심미치과학회 인정의 Fellow","대한치과보철학회 인증 우수보철 치과의사"],hero:IMG.F01,heroAlt:"치아가 그려진 메달과 치과 거울",
+  v:[{},{title:"구강·턱·얼굴을<br>통합적으로 진료합니다",body:"보존·보철·치주·외과·임플란트까지, 한 명의 전문의가 처음부터 끝까지 봅니다."}]},
+ {m:"wr",tag:"편안한 치과",bg:"#3c3a8f",fg:"#fff",chip:"rgba(255,255,255,.15)",short:"진정(수면) 치과치료",title:"치과치료,<br>더 이상 무섭지 않습니다",body:"정맥 진정(수면) 치료로 잠든 듯 편안하게 치료받으실 수 있습니다.",list:["매복 사랑니 발치, 임플란트 수술","여러 치아를 한 번에 치료할 때","심한 구역감, 치과치료 트라우마" ],hero:IMG.F02,heroAlt:"베개를 베고 잠든 치아",
+  v:[{},{title:"눈 감았다 뜨면<br>치료가 끝나 있어요",body:"치과가 두려워 미뤄 왔다면, 진정(수면) 치료로 편안하게 시작해 보세요."},{title:"치과 소리만 들어도<br>긴장되시나요?",body:"정맥 진정(수면) 치료로 긴장과 공포 없이 치료받을 수 있습니다."}]},
+ {m:"wr",tag:"편안한 치과",bg:"#8ecae6",fg:"#13324a",chip:"rgba(19,50,74,.1)",short:"무통마취",title:"주사 마취 통증을<br>최소화합니다",body:"주사 전 표면 마취를 바르고, 압력을 자동으로 조절하는 무통마취 장비를 사용합니다.",photos:[[IMG.lido,"주사 전 표면 마취 도포"],[IMG.slow,"압력 자동조절 무통마취 장비"]],
+  v:[{},{title:"마취 주사가<br>제일 무서우셨죠?",body:"표면 마취 후, 약이 천천히 일정한 압력으로 들어가도록 조절하는 장비를 씁니다."}]},
+ {m:"wr",ai:1,tag:"오늘의 치아 상식",bg:"#0f6e7d",fg:"#fff",chip:"rgba(255,255,255,.18)",short:"양치 후엔 뱉기만",title:"양치 후엔<br>뱉기만 하세요",body:"물로 여러 번 헹구지 않으면 치약 속 불소가 치아 표면에 더 오래 남습니다.",src:"영국 NHS 양치 권고",art:A.tooth},
+ {m:"wr",tag:"진료 안내",bg:"#2a9d8f",fg:"#fff",chip:"rgba(255,255,255,.18)",short:"NAYRO 4단계 스케일링",title:"차별화된<br>NAYRO 4단계 스케일링",body:"한 번의 스케일링도 꼼꼼하게, 덜 아프게.",steps:[["통증 저감 가글마취",""],["미온수 치석 제거","시린 느낌을 줄여요"],["구강위생 교육",""],["고농도 불소 도포","APF gel"]],
+  v:[{},{title:"스케일링,<br>시리고 아프셨나요?",body:"가글 마취와 미온수로 시림을 줄이고, 마지막엔 불소까지 발라 드립니다."}]},
+ {m:"wr",tag:"잇몸 케어",bg:"#c8553d",fg:"#fff",chip:"rgba(255,255,255,.18)",short:"유지 치주 치료",title:"내이로 잇몸 케어,<br>유지 치주 치료",body:"잇몸병의 원인은 치아에 붙은 세균막과 치석입니다. 한 번의 치료로 끝내지 않고, 주기적인 관리로 잇몸 건강을 지켜 드립니다.",steps:[["치아 주변 조직 정밀 검진",""],["세균막 · 치석 제거","근본 원인 해결"],["주기적 유지 관리","Supportive Periodontal Therapy"]],
+  v:[{},{title:"잇몸 치료,<br>한 번으로 끝나지 않아요",body:"치료한 잇몸도 관리하지 않으면 다시 나빠집니다. 정해진 주기로 검진하고 관리해 드립니다."},{title:"양치할 때<br>피가 나시나요?",body:"잇몸병의 신호일 수 있습니다. 원인인 세균막과 치석을 없애고 주기적으로 관리합니다."}]},
+ {m:"w",tag:"건강보험 안내",bg:"#f4a261",fg:"#3a1f0b",chip:"rgba(58,31,11,.1)",short:"65세 이상 보험 임플란트",title:"만 65세 이상,<br>평생 임플란트 2개<br>건강보험 적용",price:[["1개","약 43만원"]],body:"의료급여 1·2종은 더 저렴합니다.",src:"보험 임플란트는 오스템 임플란트를 사용합니다.",photos:[[IMG.osstem,""]]},
+ {m:"w",tag:"NAYRO 임플란트",bg:"#264653",fg:"#fff",chip:"rgba(255,255,255,.15)",short:"진정(수면) 임플란트",title:"NAYRO<br>진정(수면) 임플란트",body:"자고 일어나면 수술 끝. 모든 비급여 임플란트 수술, 비용 추가 없이, 개수 상관 없이.",price:[["덴티움 SUPERLINE","79만원"],["오스템 TSⅢ CA","89만원"]],src:"개인 맞춤형 지대주 · 지르코니아 보철물 · 임플란트 수술 증례 5000+",photos:[[IMG.dentium,""],[IMG.osstem,""]]},
+ {m:"wr",tag:"수술 후 회복",bg:"#5e548e",fg:"#fff",chip:"rgba(255,255,255,.15)",short:"PDRN 회복 주사",title:"수술 후 회복을 돕는<br>PDRN 주사",body:"수술 부위에 PDRN을 주사해 조직 회복을 돕고, 수술 후 통증과 붓기를 줄이는 데 도움을 줍니다.",src:"사랑니 발치 · 임플란트 수술 후 선택 시술 · 자세한 내용은 진료 시 문의",hero:IMG.F03,heroAlt:"PDRN 병을 든 연어와 반창고 붙인 치아",
+  v:[{},{title:"수술 뒤 아픈 게<br>걱정이신가요?",body:"사랑니 발치나 임플란트 수술 후 PDRN 주사로 회복을 도와 드립니다."}]},
+ {m:"wr",ai:1,tag:"오늘 아침 뉴스",bg:"#161a24",fg:"#fff",chip:"rgba(229,56,59,.9)",short:"뉴스 요약 3건",hero:IMG.GF12,heroAlt:"치아 그림이 있는 신문과 커피",title:"오늘 아침,<br>꼭 알아둘 소식",nlist:["서울 종일 흐림, 3~8도 · 미세먼지 '좋음'","15일부터 상암서 무인 자율주행택시 무료 운행","연말 버스 87개 노선 막차, 17일부터 새벽 1시","겨울 노로바이러스, 손 씻기와 익혀 먹기로 예방","심근경색·뇌졸중 발생, 전년보다 줄었어요"],src:"12월 14일 아침 · 출처: 기상청 예보, 데일리안, 서울경제, 강원도민일보, 내외뉴스통신",art:A.news},
+ {m:"w",tag:"디지털 진료",bg:"#e9edf2",fg:"#14213d",chip:"rgba(20,33,61,.08)",short:"구강스캐너 Primescan",title:"본뜨기 대신,<br>입안을 스캔합니다",body:"끈적이고 구역질 나는 본뜨기 없이, 디지털 구강스캐너로 정밀한 보철물을 만듭니다.",src:"Dentsply Sirona Primescan™",photos:[[IMG.scanB,""],[IMG.scanA,""]]},
+ {m:"wr",ai:1,tag:"오늘의 치아 상식",bg:"#6d597a",fg:"#fff",chip:"rgba(255,255,255,.15)",short:"이 악물기 습관",title:"이를 꽉 무는 습관,<br>있으신가요?",body:"무의식적인 이갈이·이 악물기는 평소 씹는 힘의 최대 3~10배로 작용해 치아 마모·파절, 턱관절 질환을 일으킬 수 있어요.",hero:IMG.F04,heroAlt:"이를 꽉 문 치아"},
+ {m:"wr",tag:"진료 안내",bg:"#f6e7da",fg:"#4a1c14",chip:"rgba(74,28,20,.08)",short:"교근·측두근 보톡스",title:"이갈이·이 악물기,<br>보톡스로 해결",body:"씹는 근육으로 가는 신경 신호를 줄여 과도한 힘을 정상화하고, 치아와 턱을 보호합니다.",src:"교근 · 측두근 보톡스 주사 요법",hero:IMG.botox,heroAlt:"교근과 측두근 위치 그림",
+  v:[{},{title:"아침마다 턱이<br>뻐근하다면",body:"이를 악무는 근육(교근·측두근)에 보톡스를 놓아 과도한 힘을 줄입니다."}]},
+ {m:"w",tag:"진료 안내",bg:"#e76f51",fg:"#fff",chip:"rgba(255,255,255,.18)",short:"턱관절 진료",title:"아침마다<br>턱이 뻐근하신가요?",body:"씹을 때 턱이 아프거나 소리가 난다면, 턱관절·구강구조·교합을 함께 검진해 원인을 찾습니다.",src:"건강보험심사평가원 지정 측두하악관절 자극요법 실시기관",hero:IMG.F05,heroAlt:"턱관절을 짚는 사람"},
+ {m:"w",tag:"V라인 클리닉",bg:"#7b2cbf",fg:"#fff",chip:"rgba(255,255,255,.15)",short:"이중턱 주사",title:"턱밑 지방(이중턱)<br>감소 주사",body:"데옥시콜산 성분이 턱밑 지방세포를 줄여 줍니다. 식약처가 허가한 턱밑 지방 개선 주사제를 사용합니다.",src:"브이올렛주 (데옥시콜산)",photos:[[IMG.vol,""],[IMG.vold,""]],
+  v:[{},{title:"다이어트로도 안 빠지는<br>이중턱",body:"식약처 허가 턱밑 지방 개선 주사로 진짜 V라인을 되찾으세요."}]},
+ {m:"w",tag:"금연 클리닉",bg:"#457b9d",fg:"#fff",chip:"rgba(255,255,255,.15)",short:"금연치료",title:"금연 성공 확률<br>최대 7배",body:"금연약물과 전문가 상담을 함께하면 혼자 할 때보다 성공률이 최대 7배까지 높아집니다.",src:"12주 금연치료를 마치면 진료비와 약제비를 환급받을 수 있어요.",hero:IMG.F06,heroAlt:"부러진 담배와 엄지를 든 치아",
+  v:[{},{title:"새해 금연,<br>치과에서 시작하세요",body:"담배는 입을 마르게 해 입냄새를 만들고 잇몸병을 악화시켜요. 12주 치료를 마치면 비용도 환급됩니다."}]},
+ {m:"w",tag:"원데이 치아미백",bg:"#f2b8a2",fg:"#3a1f17",chip:"rgba(58,31,23,.1)",short:"치아미백",title:"당신의 미소를<br>더욱 빛나게",price:[["1회","180,000원"],["3회","500,000원"]],body:"상담은 접수 데스크에 말씀해 주세요.",src:"1회 = 연속 2사이클 · VAT 별도 · 미백 후 일시적으로 시릴 수 있습니다.",hero:IMG.F07,heroAlt:"반짝이는 치아",
+  v:[{},{title:"연말 모임 전,<br>환한 미소 준비",},{title:"누런 치아,<br>하루 만에 밝게"}]},
+ {m:"w",tag:"내이로치과",bg:"#f6efe3",fg:"#1d3557",chip:"rgba(29,53,87,.08)",short:"개인 진료실",title:"당신에게 집중하는<br>개인 진료실",body:"모든 진료실이 벽으로 분리되어 있어, 내 진료 이야기를 다른 사람이 듣지 않습니다.",hero:IMG.F08,heroAlt:"벽으로 나뉜 개인 진료실"},
+ {m:"wr",tag:"꼭 확인해 주세요",bg:"#ffd166",fg:"#1d3557",chip:"rgba(29,53,87,.1)",short:"의료진에게 꼭 알려주세요",title:"의료진에게<br>꼭 알려주세요",list:["진단받은 질환 (골다공증, 당뇨, 심장·뇌혈관질환 등)","약물 이상반응 경험","임신 중 · 임신 가능성 · 수유 중","항암치료 병력 (얼굴·턱·목 방사선, 항암제)","대회 출전 운동선수"],hero:IMG.F09,heroAlt:"체크리스트와 약"},
+ {m:"w",tag:"환자의 권리",bg:"#dbe7f0",fg:"#14213d",chip:"rgba(20,33,61,.08)",short:"환자의 권리",title:"환자의 권리",list:["존엄한 인간으로서 관심과 존경을 받을 권리","차별 없이 진료받을 권리","질병과 의료행위에 대해 설명을 듣고, 시행 여부를 선택할 권리","개인 의료정보와 사생활의 비밀을 보장받을 권리"],hero:IMG.F10,heroAlt:"하트와 치아가 그려진 방패, 저울 그림"},
+ {m:"w",tag:"환자의 의무",bg:"#e8e1f0",fg:"#2b1d3f",chip:"rgba(43,29,63,.08)",short:"환자의 의무",hero:IMG.GF11,heroAlt:"체크가 끝난 클립보드와 악수 아이콘",title:"환자의 의무",list:["건강상태·병력·복용 약물을 정확히 알려 주세요","의료진이 안내한 주의사항을 지켜 주세요","치료계획을 따르지 않아 생긴 결과는 환자 책임입니다","병원 규정을 지키고, 다른 내원객과 의료진을 존중해 주세요"],bigTxt:["의무","Patient Duties"]},
+ {m:"w",tag:"진료시간",bg:"#fff3c4",fg:"#1d3557",chip:"rgba(29,53,87,.08)",short:"진료시간 안내",title:"진료시간<br>안내",body:"월·수는 밤 9시까지 야간진료",src:"점심시간은 평일 기준",hours:[["월 · 수","10:00 – 21:00"],["화 · 금","10:00 – 19:00"],["토","10:00 – 14:00"],["점심","13:00 – 14:30"],["휴진","목 · 일 · 공휴일"]]}
+];
+const slot=(p,k,m,ai)=>({pool:P[p],k,m,ai});
+const ORDER=[S[0],slot('news',0,'wr',1),S[1],S[2],slot('tips',0,'wr',1),S[4],slot('proc',0,'w'),S[5],slot('post',0,'r'),S[6],slot('ins',0,'w'),S[7],S[8],slot('season',0,'wr',1),S[9],slot('hist',0,'w'),S[10],slot('tips',3,'wr',1),S[11],slot('news',2,'wr',1),S[12],S[13],slot('clinic',0,'w'),S[14],slot('proc',2,'w'),S[15],slot('post',2,'r'),S[16],slot('ins',2,'w'),S[17],slot('season',1,'wr',1),S[18],S[19],slot('tips',6,'wr',1),slot('news',4,'wr',1),slot('clinic',1,'w'),S[20],S[21]];
+const ticker=["오늘 서울 흐림, 아침 3도 · 낮 8도, 미세먼지 '좋음'", "바람이 강해 체감 추위가 커요. 퇴근길 빙판길 조심하세요", "16일(수) 서울 비 소식, 우산 챙기세요", "강원 산지 15일까지 많은 눈 예보, 산간도로 결빙 주의", "15일 오후 2시부터 상암 DMC서 무인 자율주행택시 무료 운행", "자율주행택시는 평일 오전 10시~오후 5시, 누구나 이용 가능", "연말 시내버스 87개 노선 막차, 17~31일 새벽 1시까지", "막차 연장은 일요일·공휴일에는 적용되지 않아요", "올빼미버스 14개 노선, 화~토 168대로 늘려 운행", "서울역·용산역·강남역·수서역 17·18·24일 밤 임시 택시승차대", "식약처: 노로바이러스 집단 식중독 10건 중 3건은 1월에 발생", "가열조리용 어패류는 중심 85도에서 1분 이상 익혀 드세요", "질병청: 2024년 심근경색·뇌졸중 발생, 전년보다 감소", "국립과천과학관, 내년 2월까지 겨울 프로그램 45개 운영", "강서별빛우주과학관, 12월 겨울 밤하늘 특강·관측회"];
+const D=10000;
+const stage=document.getElementById('stage'),box=document.getElementById('slides'),dots=document.getElementById('dots'),qEl=document.getElementById('queue');
+function drawTicker(arr){const r=document.getElementById('run');r.textContent='';arr.forEach(x=>{const sp=document.createElement('span');sp.textContent=x;r.appendChild(sp)});requestAnimationFrame(()=>{const px=r.scrollWidth;r.style.animationDuration=Math.max(40,px/110)+'s'})}
+drawTicker(ticker);
+let mode=(location.hash==='#room'||window.NAYRO_MODE==='r')?'r':'w',list=[],i=0,timer,off=0;
+function dayNo(){const n=new Date();return Math.floor(new Date(n.getFullYear(),n.getMonth(),n.getDate())/864e5)}
+function build(){if(typeof ov!=='undefined'&&ov.classList.contains('on'))clearInterval(timer);list=ORDER.filter(s=>s.m.includes(mode)&&!s.off);if(!list.length)list=ORDER.filter(s=>s.m.includes(mode));i=0;document.querySelectorAll('#mode button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));show();clearInterval(timer);timer=setInterval(()=>{i=(i+1)%list.length;show()},D)}
+function side(s){
+  if(s.emo)return `<div class="emo">${s.emo.map(e=>`<img src="${EMO[e[0]]}" alt="" style="left:${e[1]}px;top:${e[2]}px;width:${e[3]}px;animation-delay:${e[4]||0}s;${e[5]?'animation:none':''}">`).join('')}</div>`;
+  if(s.hero)return `<figure class="hero"><img src="${s.hero}" alt="${s.heroAlt||''}"></figure>`;
+  if(s.photos)return `<div class="ph">${s.photos.map(p=>`<figure><img src="${p[0]}" alt="">${p[1]?`<figcaption>${p[1]}</figcaption>`:''}</figure>`).join('')}</div>`;
+  if(s.hours){const dt=new Date();dt.setDate(dt.getDate()+off);const wd=dt.getDay();const today={1:'월 · 수',3:'월 · 수',2:'화 · 금',5:'화 · 금',6:'토',4:'휴진',0:'휴진'}[wd];return `<div class="pane">${s.hours.map(r=>`<div class="r ${r[0]==='휴진'?'off':''} ${r[0]===today?'today':''}"><span>${r[0]}${r[0]===today?'<em>오늘</em>':''}</span><b>${r[1]}</b></div>`).join('')}</div>`}
+  if(s.steps)return `<div class="steps">${s.steps.map((r,k)=>`<div><i style="background:${s.bg}">${k+1}</i><span>${r[0]}${r[1]?`<small>${r[1]}</small>`:''}</span></div>`).join('')}</div>`;
+  if(s.bigTxt)return `<div class="big" style="font-size:${Math.min(190,Math.round(390/[...s.bigTxt[0]].reduce((a,c)=>a+(c.charCodeAt(0)>0x3000?1:c===' '?.3:.62),0)))}px;white-space:nowrap">${s.bigTxt[0]}<small>${s.bigTxt[1]}</small></div>`;
+  return s.art;
+}
+function V(s){const d=dayNo()+off;
+  if(s.pool){let pl=s.pool.filter(x=>!x.off);if(!pl.length)pl=s.pool;if(pl[0].mo){const dt=new Date();dt.setDate(dt.getDate()+off);const mo=dt.getMonth()+1;const f=pl.filter(x=>x.mo.includes(mo));if(f.length)pl=f}
+    const p=pl[(d+(s.k||0))%pl.length],c=C[p.c]||[];
+    return Object.assign({m:s.m,ai:s.ai,bg:c[0],fg:c[1],chip:c[2]},p,{art:typeof p.art==='string'?A[p.art]:p.art})}
+  if(!s.v)return s;const vv=s.v.filter(x=>x&&!x.off);if(!vv.length)return s;return Object.assign({},s,vv[d%vv.length])}
+function mk(s,t){const el=document.createElement('div');el.className='sl'+(s.hero?' wide':'');
+  el.innerHTML=`<div class="tx"><span class="tag" style="background:${s.chip}">${s.tag}${s.ai?' · AI':''}</span><h2>${s.title}</h2>${t}</div><div class="art">${side(s)}</div>${s.src?`<div class="src">${s.src}</div>`:''}`;return el}
+function txt(s){let t='';
+  if(s.price)t+=`<div class="price">${s.price.map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div>`;
+  if(s.body)t+=`<p${s.list?' class="sub"':''}>${s.body}</p>`;
+  if(s.list)t+=`<ul>${s.list.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  if(s.nlist)t+=`<ul>${s.nlist.map((x,k)=>`<li class="n"><em>0${k+1}</em>${x}</li>`).join('')}</ul>`;return t}
+function go(n){i=(n+list.length)%list.length;show();clearInterval(timer);timer=setInterval(()=>{i=(i+1)%list.length;show()},D)}
+function show(){
+  const s=V(list[i]);
+  stage.style.backgroundColor=s.bg;stage.style.color=s.fg;
+  stage.querySelector('.b1').style.transform=`translate(${(i%4)*-50}px,${(i%3)*40}px)`;
+  const t=txt(s);
+  const el=mk(s,t);
+  [...box.children].forEach(o=>{if(o.dataset.out)return;o.dataset.out=1;o.classList.remove('in');setTimeout(()=>o.remove(),700)});
+  box.appendChild(el);requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('in')));
+  dots.innerHTML=list.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('');
+  qEl.innerHTML=[1,2,3].map(k=>{const n=V(list[(i+k)%list.length]);return `<li><i style="background:${n.bg}"></i><div><span>${n.tag}</span>${n.short}</div></li>`}).join('');
+}
+document.getElementById('clockCard').addEventListener('click',()=>go(i+1));
+stage.addEventListener('click',e=>{const r=stage.getBoundingClientRect();go(e.clientX<r.left+r.width/3?i-1:i+1)});
+addEventListener('keydown',e=>{if(ov.classList.contains('on')){if(e.key==='Escape')closeOv();return}
+  if(e.key==='ArrowRight'||e.key===' ')go(i+1);else if(e.key==='ArrowLeft')go(i-1);else if(e.key==='g'||e.key==='G')openOv()});
+const ov=document.getElementById('ov'),ovG=document.getElementById('ovGrid');
+function drawOv(){
+  const W=stage.offsetWidth,H=stage.offsetHeight,tw=Math.min(440,(innerWidth-80)/Math.max(1,Math.floor((innerWidth-40)/460))-20),k=tw/W;
+  const d=new Date();d.setDate(d.getDate()+off);
+  document.getElementById('ovDay').textContent=`${d.getMonth()+1}월 ${d.getDate()}일 ${days[d.getDay()]}요일 버전`+(off?'':' (오늘)');
+  document.getElementById('ovMode').textContent=mode==='w'?'대기실 편성':'진료실 편성';
+  ovG.innerHTML='';
+  list.forEach((x,n)=>{const s=V(x);const c=document.createElement('button');c.className='th';
+    c.innerHTML=`<div class="tv" style="width:${tw}px;height:${H*k}px"><div class="tin" style="width:${W}px;height:${H}px;transform:scale(${k});background:${s.bg};color:${s.fg}"></div></div><span><b>${n+1}</b>${s.short}</span>`;
+    const e=mk(s,txt(s));e.classList.add('in');c.querySelector('.tin').appendChild(e);
+    c.onclick=()=>{closeOv();go(n)};ovG.appendChild(c)});
+}
+function openOv(){clearInterval(timer);ov.classList.add('on');drawOv()}
+function closeOv(){ov.classList.remove('on');go(i)}
+document.getElementById('allBtn').onclick=openOv;
+document.getElementById('ovClose').onclick=closeOv;
+document.getElementById('ovPrev').onclick=()=>{off--;drawOv()};
+document.getElementById('ovNext').onclick=()=>{off++;drawOv()};
+document.getElementById('ovToday').onclick=()=>{off=0;drawOv()};
+document.getElementById('ovSw').onclick=()=>{mode=mode==='w'?'r':'w';build();clearInterval(timer);drawOv()};
+document.getElementById('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;build()});
+build();
+
+const days=['일','월','화','수','목','금','토'];
+function clock(){
+  const n=new Date(),h=n.getHours();
+  document.getElementById('time').innerHTML=`<small>${h<12?'오전':'오후'}</small>${h%12||12}:${String(n.getMinutes()).padStart(2,'0')}`;
+  const d=new Date(n);d.setDate(d.getDate()+off);document.getElementById('day').textContent=`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 ${days[d.getDay()]}요일`+(off?' (미리보기)':'');
+}
+clock();setInterval(clock,1000);
+
+/* ---- 구글 시트 연동 ---- */
+const SHEET_ID='1T-3RSfh4F-nMj_DsswWaWh9W3r7qqS-t5yPrAcyahC8';
+const PRE={news:'뉴스',tips:'상식',ins:'보험',proc:'과정',post:'주의',season:'계절',hist:'역사',clinic:'안내'};
+const ID={};{let n=0;S.forEach(x=>{if(ORDER.includes(x)){n++;x.id='고정'+String(n).padStart(2,'0');ID[x.id]=x}});
+Object.entries(P).forEach(([k,a])=>a.forEach((x,j)=>{x.id=PRE[k]+String(j+1).padStart(2,'0');ID[x.id]=x}))}
+const esc=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const nl=v=>esc(v.trim()).replace(/\r?\n/g,'<br>');
+const lines=v=>String(v||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+const EDM={'대기실':'w','진료실':'r','둘 다':'wr','둘다':'wr'};
+let sheetAt=null,sheetErr='';
+function rowsOf(p){if(typeof p==='string'){try{p=JSON.parse(p)}catch(e){return null}}
+  if(p&&Array.isArray(p.values))return p.values;if(p&&p.content)return rowsOf(p.content);
+  if(Array.isArray(p)&&p[0]&&p[0].text)return rowsOf(p[0].text);return null}
+function fieldsOf(r){const f={};const g=k=>(r[k]==null?'':String(r[k]));
+  if(g(5).trim())f.short=esc(g(5).trim());if(g(6).trim())f.tag=esc(g(6).trim());if(g(7).trim())f.title=nl(g(7));
+  f.body=g(8).trim()?nl(g(8)):undefined;
+  const L=lines(g(9)).map(esc);f._list=L;
+  f.src=g(10).trim()?esc(g(10).trim()):undefined;
+  const pr=lines(g(11)).map(x=>{const q=x.split('|');return q.length>1?[esc(q[0].trim()),esc(q.slice(1).join('|').trim())]:['',esc(x)]});f.price=pr.length?pr:undefined;
+  return f}
+function putList(o,L){if(o.nlist&&!o.list){o.nlist=L.length?L:undefined}else{o.list=L.length?L:undefined}}
+function applySheet(rows){if(!rows||rows.length<2)return;
+  const seen={};
+  rows.slice(1).forEach(r=>{const code=String(r[0]||'').trim(),o=ID[code];if(!o)return;
+    const ver=parseInt(r[2],10)||1,show=String(r[3]||'O').trim().toUpperCase()!=='X',f=fieldsOf(r);
+    if(ver===1){const L=f._list;delete f._list;Object.assign(o,f);putList(o,L);o.off=!show;
+      const ed=EDM[String(r[4]||'').trim()];if(ed&&o.m)o.m=ed}
+    else{o.v=o.v||[{}];const L=f._list;delete f._list;const vo=Object.assign({},f);
+      if(o.nlist&&!o.list)vo.nlist=L.length?L:undefined;else vo.list=L.length?L:undefined;vo.off=!show;o.v[ver-1]=vo;
+      (seen[code]=seen[code]||new Set()).add(ver)}});
+  Object.entries(seen).forEach(([c,set])=>{const o=ID[c];for(let k=1;k<o.v.length;k++)if(!set.has(k+1))o.v[k]=null});
+  const cur=list[i];list=ORDER.filter(s=>s.m.includes(mode)&&!s.off);if(!list.length)list=ORDER.filter(s=>s.m.includes(mode));
+  const ni=list.indexOf(cur);i=ni>=0?ni:Math.min(i,list.length-1);
+  if(document.getElementById('ov').classList.contains('on'))drawOv();else show();
+  sheetAt=new Date();sheetErr='';syncMark()}
+function syncMark(){const t=sheetErr?('구글 시트 연결 안 됨 · '+sheetErr):sheetAt?('구글 시트 '+sheetAt.getHours()+':'+String(sheetAt.getMinutes()).padStart(2,'0')+' 반영'):'구글 시트 연결 중…';
+  const f=document.getElementById('syncFoot');if(f)f.textContent=sheetAt?('구글 시트 '+sheetAt.getHours()+':'+String(sheetAt.getMinutes()).padStart(2,'0')+' 반영'):'';const e=document.getElementById('syncSt');if(!e)return;
+  e.textContent=sheetErr?('구글 시트 연결 안 됨 · '+sheetErr):sheetAt?('구글 시트 연결됨 · '+sheetAt.getHours()+':'+String(sheetAt.getMinutes()).padStart(2,'0')+' 반영'):'구글 시트 연결 중…'}
+syncMark();
+/* 시트 읽기: 링크 공유(뷰어) 시트를 gviz JSONP로 읽음. 로그인 불필요, 파일로 열어도 작동 */
+let gvN=0;
+function gviz(sheet,cb){const nm='__gv'+(++gvN);const el=document.createElement('script');
+  const done=()=>{try{delete window[nm]}catch(e){window[nm]=undefined}el.remove()};
+  const to=setTimeout(()=>{done();sheetErr='응답 없음';syncMark()},20000);
+  window[nm]=res=>{clearTimeout(to);done();
+    if(!res||res.status==='error'||!res.table){sheetErr='시트 오류';syncMark();return}
+    const head=res.table.cols.map(c=>c.label||'');
+    const rows=res.table.rows.map(r=>(r.c||[]).map(c=>c==null?'':(c.f!=null&&typeof c.v==='number'?c.f:(c.v==null?'':String(c.v)))));
+    cb([head,...rows])};
+  el.onerror=()=>{clearTimeout(to);done();sheetErr='인터넷 또는 공유 설정 확인';syncMark()};
+  el.src='https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=responseHandler:'+nm+'&headers=1&sheet='+encodeURIComponent(sheet)+'&_='+Date.now();
+  document.head.appendChild(el)}
+function pullSheet(){gviz('슬라이드',applySheet);
+  gviz('날씨',wxFromSheet);
+  gviz('하단 자막',r=>{const a=r.slice(0).map(x=>String(x[0]||'').trim()).filter((x,k)=>x&&!(k===0&&x.startsWith('하단 자막')));if(a.length)drawTicker(a)})}
+(async()=>{let viaMcp=false;
+  if(window.claude&&claude.use){try{const mcp=await claude.use('mcp');if(mcp){viaMcp=true;
+    const on=cb=>ev=>{if(ev.type==='data'){const r=rowsOf(ev.result&&ev.result.payload);if(r)cb(r)}else if(ev.type==='error'){sheetErr=(ev.error&&(ev.error.code||ev.error.message))||'오류';syncMark()}};
+    mcp.watchTool('Google Sheets','get_values',{spreadsheetId:SHEET_ID,range:'슬라이드!A1:L400'},on(applySheet),{refetchInterval:60000});
+    mcp.watchTool('Google Sheets','get_values',{spreadsheetId:SHEET_ID,range:'날씨!A1:E2'},on(wxFromSheet),{refetchInterval:300000});
+    mcp.watchTool('Google Sheets','get_values',{spreadsheetId:SHEET_ID,range:'하단 자막!A2:A60'},on(r=>{const a=r.map(x=>String(x[0]||'').trim()).filter(Boolean);if(a.length)drawTicker(a)}),{refetchInterval:60000})}}catch(e){}}
+  if(!viaMcp){pullSheet();setInterval(pullSheet,60000)}})();
+
+/* 날씨: Open-Meteo (무료, 키 없음) · 서울 중구 다산로 */
+const WX_ICON={sun:'<circle cx="48" cy="48" r="24" fill="#ffc83d"/>',
+ cloud:'<circle cx="40" cy="40" r="20" fill="#ffc83d"/><path d="M34 78h40a14 14 0 0 0 0-28 20 20 0 0 0-38-4 16 16 0 0 0-2 32z" fill="#dfe6f0"/>',
+ over:'<path d="M26 74h48a16 16 0 0 0 0-32 22 22 0 0 0-42-4 18 18 0 0 0-6 36z" fill="#cfd8e3"/>',
+ rain:'<path d="M26 60h48a16 16 0 0 0 0-32 22 22 0 0 0-42-4 18 18 0 0 0-6 36z" fill="#cfd8e3"/><path d="M36 68l-4 12M52 68l-4 12M68 68l-4 12" stroke="#5aa9e6" stroke-width="6" stroke-linecap="round"/>',
+ snow:'<path d="M26 60h48a16 16 0 0 0 0-32 22 22 0 0 0-42-4 18 18 0 0 0-6 36z" fill="#cfd8e3"/><circle cx="34" cy="74" r="5" fill="#9cc7ee"/><circle cx="50" cy="80" r="5" fill="#9cc7ee"/><circle cx="66" cy="74" r="5" fill="#9cc7ee"/>',
+ fog:'<path d="M18 40h60M24 54h52M18 68h60" stroke="#b9c3cf" stroke-width="8" stroke-linecap="round"/>'};
+function wxKind(c){if(c===0)return['sun','맑음'];if(c<=2)return['cloud','구름 조금'];if(c===3)return['over','흐림'];if(c===45||c===48)return['fog','안개'];
+  if((c>=71&&c<=77)||c===85||c===86)return['snow','눈'];if(c>=51)return['rain','비'];return['cloud','구름']}
+let wxOk=false,wxS=null;
+function wxFromSheet(r){if(!r||r.length<2)return;const v=r[1];wxS={sky:String(v[0]||''),lo:v[1],hi:v[2],dust:String(v[3]||''),at:String(v[4]||'')};if(!wxOk)drawWxSheet()}
+function drawWxSheet(){if(!wxS)return;const t=wxS.sky;const k=/눈/.test(t)?'snow':/비|소나기/.test(t)?'rain':/흐/.test(t)?'over':/구름/.test(t)?'cloud':/안개/.test(t)?'fog':'sun';
+  document.getElementById('wxIc').innerHTML=WX_ICON[k];document.getElementById('wxDeg').textContent=(wxS.hi!==''&&wxS.hi!=null?Math.round(+wxS.hi)+'°':'--°');
+  document.getElementById('wxD').textContent='서울 중구 · '+t+' · '+Math.round(+wxS.lo)+'° / '+Math.round(+wxS.hi)+'°';
+  const h=document.getElementById('wxH');h.textContent='';const d=document.createElement('div');d.style.gridColumn='1/-1';d.textContent=(wxS.dust?'미세먼지 '+wxS.dust+' · ':'')+wxS.at;h.appendChild(d)}
+async function pullWx(){try{
+  const u='https://api.open-meteo.com/v1/forecast?latitude=37.5616&longitude=127.0170&current=temperature_2m,weather_code&hourly=temperature_2m&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FSeoul&forecast_days=2';
+  const j=await (await fetch(u)).json();const c=j.current,k=wxKind(c.weather_code);
+  wxOk=true;document.getElementById('wxIc').innerHTML=WX_ICON[k[0]];
+  document.getElementById('wxDeg').textContent=Math.round(c.temperature_2m)+'°';
+  document.getElementById('wxD').textContent='서울 중구 · '+k[1]+' · '+Math.round(j.daily.temperature_2m_min[0])+'° / '+Math.round(j.daily.temperature_2m_max[0])+'°';
+  const now=new Date(),h=document.getElementById('wxH');h.textContent='';
+  const start=j.hourly.time.findIndex(t=>new Date(t)>now);
+  [0,3,6,9].forEach(d=>{const ix=start+d;if(ix<0||ix>=j.hourly.time.length)return;const t=new Date(j.hourly.time[ix]);
+    const dv=document.createElement('div');dv.textContent=t.getHours()+'시';const b=document.createElement('b');b.textContent=Math.round(j.hourly.temperature_2m[ix])+'°';dv.appendChild(b);h.appendChild(dv)});
+ }catch(e){wxOk=false;if(wxS)drawWxSheet();else document.getElementById('wxD').textContent='서울 중구 · 날씨 정보를 불러오지 못함'}}
+wxS={sky:'흐림',lo:3,hi:8,dust:'좋음',at:'12월 14일 기상청 예보'};drawWxSheet();pullWx();setInterval(pullWx,30*60000);
+const tv=document.getElementById('tv');
+function fit(){const B=+(window.NAYRO_BOTTOM||0),L=+(window.NAYRO_LEFT||0),R=+(window.NAYRO_RIGHT||0),H=innerHeight-B,W=innerWidth-L-R,k=Math.min(W/1920,H/1080);tv.style.top=(H/2)+'px';tv.style.left=(L+W/2)+'px';tv.style.transform=`translate(-50%,-50%) scale(${k})`}
+if(window.NAYRO_SHARES&&window.NAYRO_CUR_V&&!window.__nayroChk){window.__nayroChk=1;
+  const chk=()=>{let i=0;const t=()=>{if(i>=NAYRO_SHARES.length)return;const el=document.createElement('script');
+    el.src=encodeURI(NAYRO_SHARES[i++])+'?t='+Date.now();
+    el.onload=()=>{el.remove();const a=window.NAYRO_APP;if(a&&a.v>NAYRO_CUR_V){NAYRO_CUR_V=a.v;window.NAYRO_APP=null;document.open();document.write(a.html);document.close()}};
+    el.onerror=()=>{el.remove();t()};document.head.appendChild(el)};t()};
+  setTimeout(chk,8000);setInterval(chk,30*60000)}
+if(/^https?:/.test(location.protocol)&&window.NAYRO_WEB_V){const wchk=async()=>{try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();if(j.v&&j.v!==NAYRO_WEB_V)location.reload()}catch(e){}};setInterval(wchk,30*60000)}
+const ro=new ResizeObserver(fit);ro.observe(document.body);fit();
+}
+</script>
+</body>
+</html>
