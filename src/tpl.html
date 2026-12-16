@@ -87,7 +87,7 @@ body{font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans
 .steps div{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:18px;background:#fff;color:var(--ink);border-radius:24px;padding:18px 24px;font-size:28px;font-weight:700;box-shadow:0 18px 30px rgba(0,0,0,.12)}
 .steps i{font-style:normal;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:28px;font-weight:800;color:#fff}
 .steps small{display:block;font-size:20px;color:var(--soft);font-weight:600}
-.sl.wide{grid-template-columns:minmax(0,1fr) 600px;padding-right:56px}
+.sl.wide{grid-template-columns:minmax(0,1fr) 600px;padding-right:56px}.sl.wide.wa{grid-template-columns:minmax(0,1fr) 720px}
 .hero{margin:0;border-radius:32px;overflow:hidden;box-shadow:0 30px 50px rgba(0,0,0,.2)}.hero img{display:block;width:100%;height:auto}
 .emo{position:relative;width:440px;height:440px;margin:auto}.emo::before{content:"";position:absolute;inset:30px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.35),rgba(255,255,255,0) 70%)}.emo img{position:absolute;height:auto;filter:drop-shadow(0 18px 24px rgba(0,0,0,.18));animation:bob 4.5s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-10px)}}
 .big{font-size:190px;font-weight:900;line-height:.9;letter-spacing:-.05em;text-align:center}
@@ -175,7 +175,7 @@ body{font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans
 <div id="ovGrid"></div></div>
 <script>
 {
-const IMG={lido:"{{lido}}",slow:"{{slow}}",osstem:"{{osstem}}",dentium:"{{dentium}}",scanA:"{{scanA}}",scanB:"{{scanB}}",botox:"{{botox}}",vol:"{{vol}}",vold:"{{vold}}",F10:"{{F10}}",F01:"{{F01}}",GS04:"{{GS04}}",GS05:"{{GS05}}",GS06:"{{GS06}}",GH01:"{{GH01}}",GH02:"{{GH02}}",GH03:"{{GH03}}",GH04:"{{GH04}}",GN01:"{{GN01}}",GN02:"{{GN02}}",GN03:"{{GN03}}",GN04:"{{GN04}}",GN05:"{{GN05}}",GN06:"{{GN06}}",GN07:"{{GN07}}",GR01:"{{GR01}}",GR02:"{{GR02}}",GR03:"{{GR03}}",GR04:"{{GR04}}",GC01:"{{GC01}}",GC02:"{{GC02}}",GC03:"{{GC03}}",GF11:"{{GF11}}",GF12:"{{GF12}}",GT01:"{{GT01}}",GT02:"{{GT02}}",GT03:"{{GT03}}",GT04:"{{GT04}}",GT05:"{{GT05}}",GT06:"{{GT06}}",GT07:"{{GT07}}",GT08:"{{GT08}}",GI01:"{{GI01}}",GI02:"{{GI02}}",GI03:"{{GI03}}",GI04:"{{GI04}}",GI05:"{{GI05}}",GP03:"{{GP03}}",GP04:"{{GP04}}",GS01:"{{GS01}}",GS02:"{{GS02}}",GS03:"{{GS03}}",F02:"{{F02}}",F03:"{{F03}}",F04:"{{F04}}",F05:"{{F05}}",F06:"{{F06}}",F07:"{{F07}}",F08:"{{F08}}",F09:"{{F09}}"};
+const IMG={lido:"{{lido}}",slow:"{{slow}}",osstem:"{{osstem}}",dentium:"{{dentium}}",scanA:"{{scanA}}",scanB:"{{scanB}}",botox:"{{botox}}",vol:"{{vol}}",vold:"{{vold}}",F10:"{{F10}}",F01:"{{F01}}",GS04:"{{GS04}}",GS05:"{{GS05}}",GS06:"{{GS06}}",GH01:"{{GH01}}",GH02:"{{GH02}}",GH03:"{{GH03}}",GH04:"{{GH04}}",GN01:"{{GN01}}",GN02:"{{GN02}}",GN03:"{{GN03}}",GN04:"{{GN04}}",GN05:"{{GN05}}",GN06:"{{GN06}}",GN07:"{{GN07}}",GN08:"{{GN08}}",GR01:"{{GR01}}",GR02:"{{GR02}}",GR03:"{{GR03}}",GR04:"{{GR04}}",GC01:"{{GC01}}",GC02:"{{GC02}}",GC03:"{{GC03}}",GF11:"{{GF11}}",GF12:"{{GF12}}",GT01:"{{GT01}}",GT02:"{{GT02}}",GT03:"{{GT03}}",GT04:"{{GT04}}",GT05:"{{GT05}}",GT06:"{{GT06}}",GT07:"{{GT07}}",GT08:"{{GT08}}",GI01:"{{GI01}}",GI02:"{{GI02}}",GI03:"{{GI03}}",GI04:"{{GI04}}",GI05:"{{GI05}}",GP03:"{{GP03}}",GP04:"{{GP04}}",GS01:"{{GS01}}",GS02:"{{GS02}}",GS03:"{{GS03}}",F02:"{{F02}}",F03:"{{F03}}",F04:"{{F04}}",F05:"{{F05}}",F06:"{{F06}}",F07:"{{F07}}",F08:"{{F08}}",F09:"{{F09}}"};
 const EMO=/*EMO*/{};
 const A={
 tooth:`<svg viewBox="0 0 400 420"><defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e6eef5"/></linearGradient></defs><path d="M200 60c-46-38-142-40-158 46-12 64 22 104 32 172 10 64 22 122 58 122 32 0 26-92 68-92s36 92 68 92c36 0 48-58 58-122 10-68 44-108 32-172-16-86-112-84-158-46z" fill="url(#tg)"/><path d="M110 110c22-22 62-26 82-8" stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round"/><g fill="#7fd1e3"><circle cx="330" cy="70" r="16"/><circle cx="360" cy="130" r="9"/><circle cx="60" cy="330" r="12"/></g></svg>`,
@@ -236,7 +236,7 @@ news:[
  {c:"navy",tag:"요즘 치과 이야기",short:"일각고래 송곳니",hero:IMG.GN05,heroAlt:"긴 엄니를 가진 일각고래",title:"일각고래 뿔의 정체는<br>송곳니",body:"'바다의 유니콘' 일각고래의 긴 뿔은 입술을 뚫고 자란 왼쪽 송곳니예요. 2m 넘게 자라기도 합니다.",src:"2026년 8월 학술지 Nature Communications 연구",bigTxt:["2m+","송곳니 길이"]},
  {c:"sea",tag:"요즘 치과 이야기",short:"상어 이빨",hero:IMG.GN06,heroAlt:"여러 줄의 이빨을 보이며 웃는 상어",title:"상어 이빨은<br>평생 새로 나요",body:"상어 이빨은 여러 줄로 늘어서 있어 하나가 빠지면 뒷줄 이빨이 앞으로 나옵니다. 평생 수천 개를 갈아 치우기도 해요.",bigTxt:["수천 개","평생 갈아 치우는 이빨"]},
  {c:"violet",tag:"요즘 치과 이야기",short:"실험실 치아",hero:IMG.GN07,heroAlt:"배양 접시 속 작은 치아와 현미경",title:"실험실에서<br>치아를 키운다?",body:"영국 연구진이 실험실에서 치아가 자라는 데 필요한 환경을 찾아냈어요. 언젠가 충전재 대신 '내 치아'로 메울 날이 올지도 모릅니다.",src:"아직 연구 단계로, 실제 치료까지는 수년이 더 필요합니다.",bigTxt:["Lab","실험실 치아 연구"]},
- {c:"teal",tag:"요즘 치과 이야기",short:"어금니 센서 인비지스피치",title:"어금니에 붙인 센서로<br>소리 없이 AI와 대화",body:"소리 내지 않고 혀로 말하듯 움직이면, 어금니 옆 4.5g 센서가 그 진동을 읽어 스마트폰 AI에 명령을 전해요. 앉아서 영어 명령 50개를 시험했을 때 91.5%를 알아들었어요.",src:"스위스 취리히연방공대 등 · 2026년 11월 ACM UIST 2026 발표 · 아직 연구 단계",bigTxt:["91.5%","소리 없는 말 인식률"]}
+ {c:"teal",tag:"요즘 치과 이야기",short:"어금니 센서 인비지스피치",hero:IMG.GN08,heroAlt:"어금니에 붙인 인비지스피치와 그 구조",title:"어금니 센서로<br>소리 없이<br>AI와 대화",body:"소리 내지 않고 혀로 말하듯 움직이면, 어금니 옆 4.5g 센서가 그 진동을 읽어 스마트폰 AI에 명령을 전해요. 앉아서 영어 명령 50개를 시험했을 때 91.5%를 알아들었어요.",src:"스위스 취리히연방공대 등 · 2026년 11월 ACM UIST 2026 발표 · 아직 연구 단계",bigTxt:["91.5%","소리 없는 말 인식률"]}
 ],
 post:[
  {c:"sun",tag:"진료 후 주의사항",short:"발치 후 주의사항",hero:IMG.GR01,heroAlt:"거즈, 얼음주머니, 물과 금지 표시한 빨대·담배",title:"발치 후<br>이렇게 해 주세요",list:["거즈는 30분~1시간 꼭 물고 계세요","침과 피는 뱉지 말고 삼키세요","빨대 사용, 흡연·음주는 피하세요","오늘은 뜨겁고 자극적인 음식을 피하세요"],art:"alert"},
@@ -307,7 +307,7 @@ function V(s){const d=dayNo()+off;
     const p=pl[(d+(s.k||0))%pl.length],c=C[p.c]||[];
     return Object.assign({m:s.m,ai:s.ai,bg:c[0],fg:c[1],chip:c[2]},p,{art:typeof p.art==='string'?A[p.art]:p.art})}
   if(!s.v)return s;const vv=s.v.filter(x=>x&&!x.off);if(!vv.length)return s;return Object.assign({},s,vv[d%vv.length])}
-function mk(s,t){const el=document.createElement('div');el.className='sl'+(s.hero?' wide':'');
+function mk(s,t){const el=document.createElement('div');el.className='sl'+(s.hero?' wide':'')+(s.wideArt?' wa':'');
   el.innerHTML=`<div class="tx"><span class="tag" style="background:${s.chip}">${s.tag}${s.ai?' · AI':''}</span><h2>${s.title}</h2>${t}</div><div class="art">${side(s)}</div>${s.src?`<div class="src">${s.src}</div>`:''}`;return el}
 function txt(s){let t='';
   if(s.price)t+=`<div class="price">${s.price.map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div>`;
