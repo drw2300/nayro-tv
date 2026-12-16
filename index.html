@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
-<head><script>window.NAYRO_MODE="w";window.NAYRO_LEFT=0;window.NAYRO_RIGHT=0;window.NAYRO_BOTTOM=0;window.NAYRO_WEB_V="202612161022";</script><style>.hd .mode,.hd .allb{display:none}</style>
+<head><script>window.NAYRO_MODE="w";window.NAYRO_LEFT=0;window.NAYRO_RIGHT=0;window.NAYRO_BOTTOM=0;window.NAYRO_WEB_V="202612161657";</script><style>.hd .mode,.hd .allb{display:none}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>내이로치과 대기실 방송</title>
@@ -281,10 +281,11 @@ const S=[
  {m:"wr",tag:"꼭 확인해 주세요",bg:"#ffd166",fg:"#1d3557",chip:"rgba(29,53,87,.1)",short:"의료진에게 꼭 알려주세요",title:"의료진에게<br>꼭 알려주세요",list:["진단받은 질환 (골다공증, 당뇨, 심장·뇌혈관질환 등)","약물 이상반응 경험","임신 중 · 임신 가능성 · 수유 중","항암치료 병력 (얼굴·턱·목 방사선, 항암제)","대회 출전 운동선수"],hero:IMG.F09,heroAlt:"체크리스트와 약"},
  {m:"w",tag:"환자의 권리",bg:"#dbe7f0",fg:"#14213d",chip:"rgba(20,33,61,.08)",short:"환자의 권리",title:"환자의 권리",list:["존엄한 인간으로서 관심과 존경을 받을 권리","차별 없이 진료받을 권리","질병과 의료행위에 대해 설명을 듣고, 시행 여부를 선택할 권리","개인 의료정보와 사생활의 비밀을 보장받을 권리"],hero:IMG.F10,heroAlt:"하트와 치아가 그려진 방패, 저울 그림"},
  {m:"w",tag:"환자의 의무",bg:"#e8e1f0",fg:"#2b1d3f",chip:"rgba(43,29,63,.08)",short:"환자의 의무",hero:IMG.GF11,heroAlt:"체크가 끝난 클립보드와 악수 아이콘",title:"환자의 의무",list:["건강상태·병력·복용 약물을 정확히 알려 주세요","의료진이 안내한 주의사항을 지켜 주세요","치료계획을 따르지 않아 생긴 결과는 환자 책임입니다","병원 규정을 지키고, 다른 내원객과 의료진을 존중해 주세요"],bigTxt:["의무","Patient Duties"]},
- {m:"w",tag:"진료시간",bg:"#fff3c4",fg:"#1d3557",chip:"rgba(29,53,87,.08)",short:"진료시간 안내",title:"진료시간<br>안내",body:"월·수는 밤 9시까지 야간진료",src:"점심시간은 평일 기준",hours:[["월 · 수","10:00 – 21:00"],["화 · 금","10:00 – 19:00"],["토","10:00 – 14:00"],["점심","13:00 – 14:30"],["휴진","목 · 일 · 공휴일"]]}
+ {m:"w",tag:"진료시간",bg:"#fff3c4",fg:"#1d3557",chip:"rgba(29,53,87,.08)",short:"진료시간 안내",title:"진료시간<br>안내",body:"월·수는 밤 9시까지 야간진료",src:"점심시간은 평일 기준",hours:[["월 · 수","10:00 – 21:00"],["화 · 금","10:00 – 19:00"],["토","10:00 – 14:00"],["점심","13:00 – 14:30"],["휴진","목 · 일 · 공휴일"]]},
+ {m:"wr",tag:"보험 서류 안내",bg:"#1d3557",fg:"#fff",chip:"rgba(255,255,255,.15)",short:"치아보험 서류 안내",title:"치아보험 서류,<br>미리 말씀해 주세요",body:"치아보험(사보험) 서류와 진단서는 당일 발급이 어렵습니다. 필요하시면 꼭 미리 접수 데스크에 말씀해 주세요.",src:"치아보험 서류·진단서 발급 소요기간 7일",bigTxt:["7일","보험 서류·진단서 발급 소요기간"],v:[{},{bg:"#2a9d8f",fg:"#fff",chip:"rgba(255,255,255,.18)",title:"보험 서류·진단서는<br>당일 발급이 어려워요",body:"치아보험(사보험) 서류나 진단서가 필요하시면 꼭 미리 말씀해 주세요.",steps:[["접수 데스크에 미리 요청",""],["서류 준비","7일 소요"],["발급 · 수령",""]]}]}
 ];
 const slot=(p,k,m,ai)=>({pool:P[p],k,m,ai});
-const ORDER=[S[0],slot('news',0,'wr',1),S[1],S[2],slot('tips',0,'wr',1),S[4],slot('proc',0,'w'),S[5],slot('post',0,'r'),S[6],slot('ins',0,'w'),S[7],S[8],slot('season',0,'wr',1),S[9],slot('hist',0,'w'),S[10],slot('tips',3,'wr',1),S[11],slot('news',2,'wr',1),S[12],S[13],slot('clinic',0,'w'),S[14],slot('proc',2,'w'),S[15],slot('post',2,'r'),S[16],slot('ins',2,'w'),S[17],slot('season',1,'wr',1),S[18],S[19],slot('tips',6,'wr',1),slot('news',4,'wr',1),slot('clinic',1,'w'),S[20],S[21]];
+const ORDER=[S[0],slot('news',0,'wr',1),S[1],S[2],slot('tips',0,'wr',1),S[4],slot('proc',0,'w'),S[5],slot('post',0,'r'),S[6],slot('ins',0,'w'),S[7],S[8],slot('season',0,'wr',1),S[9],slot('hist',0,'w'),S[10],slot('tips',3,'wr',1),S[11],slot('news',2,'wr',1),S[12],S[13],slot('clinic',0,'w'),S[14],slot('proc',2,'w'),S[15],slot('post',2,'r'),S[16],slot('ins',2,'w'),S[17],S[22],slot('season',1,'wr',1),S[18],S[19],slot('tips',6,'wr',1),slot('news',4,'wr',1),slot('clinic',1,'w'),S[20],S[21]];
 const ticker=["오늘 서울 흐림, 아침 3도 · 낮 8도, 미세먼지 '좋음'", "바람이 강해 체감 추위가 커요. 퇴근길 빙판길 조심하세요", "16일(수) 서울 비 소식, 우산 챙기세요", "강원 산지 15일까지 많은 눈 예보, 산간도로 결빙 주의", "15일 오후 2시부터 상암 DMC서 무인 자율주행택시 무료 운행", "자율주행택시는 평일 오전 10시~오후 5시, 누구나 이용 가능", "연말 시내버스 87개 노선 막차, 17~31일 새벽 1시까지", "막차 연장은 일요일·공휴일에는 적용되지 않아요", "올빼미버스 14개 노선, 화~토 168대로 늘려 운행", "서울역·용산역·강남역·수서역 17·18·24일 밤 임시 택시승차대", "식약처: 노로바이러스 집단 식중독 10건 중 3건은 1월에 발생", "가열조리용 어패류는 중심 85도에서 1분 이상 익혀 드세요", "질병청: 2024년 심근경색·뇌졸중 발생, 전년보다 감소", "국립과천과학관, 내년 2월까지 겨울 프로그램 45개 운영", "강서별빛우주과학관, 12월 겨울 밤하늘 특강·관측회"];
 const D=10000;
 const stage=document.getElementById('stage'),box=document.getElementById('slides'),dots=document.getElementById('dots'),qEl=document.getElementById('queue');
